@@ -21,7 +21,7 @@ class RobotDingTalk(models.Model):
     """Un robot personalizado de un grupo de DingTalk y qué reportes recibe, en qué horario."""
 
     nombre = models.CharField("grupo", max_length=80,
-                              help_text="Para reconocerlo aquí, por ejemplo «Calidad Planta G».")
+                              help_text="Para reconocerlo aquí, por ejemplo «Calidad Planta 1».")
     activo = models.BooleanField("enviar reportes a este grupo", default=True,
                                  help_text="Quítalo para dejar de enviar sin borrar la configuración.")
     webhook = models.URLField(

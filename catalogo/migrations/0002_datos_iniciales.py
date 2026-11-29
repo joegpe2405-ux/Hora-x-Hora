@@ -3,8 +3,8 @@ from decimal import Decimal
 
 from django.db import migrations
 
-PLANTAS = [("G", "Planta G", 1), ("D", "Planta D", 2)]
-LINEAS = {"G": ["LIN2", "LIN3", "LIN4", "EMP1", "EMP2", "EMP3"], "D": ["LIN5"]}
+PLANTAS = [("P1", "Planta 1", 1), ("P2", "Planta 2", 2)]
+LINEAS = {"P1": ["LIN2", "LIN3", "LIN4", "EMP1", "EMP2", "EMP3"], "P2": ["LIN5"]}
 # Metas y centro de trabajo de las hojas físicas de LIN3 y LIN4
 METAS = {
     "LIN3": {"meta_hora": 270, "meta_45": 202, "meta_30": 135, "ritmo_att_seg": Decimal("13.38"),

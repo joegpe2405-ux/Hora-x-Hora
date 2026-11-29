@@ -28,7 +28,7 @@ def test_pagina_de_ajustes_en_administracion(db):
     r = c.get("/admin/nucleo/ajustes/", follow=True)
     html = r.content.decode()
     assert r.status_code == 200 and "Seguridad del PIN" in html and "Hora x Hora" in html
-    datos = {"nombre_plataforma": "Planta Demo", "pin_intentos": "5", "pin_bloqueo_min": "1",
+    datos = {"nombre_plataforma": "Planta 2emo", "pin_intentos": "5", "pin_bloqueo_min": "1",
              "hxh_sesion_lider_min": "10", "hxh_inactividad_min": "30", "hxh_cerrar_al_guardar": "on",
              "hxh_gracia_min": "20", "hxh_objetivo_oee": "70", "respaldos_dias": "30", "respaldos_meses": "12",
              "respaldos_horas": "48", "respaldos_carpeta_red": "", "docs_max_hojas": "30"}
@@ -38,7 +38,7 @@ def test_pagina_de_ajustes_en_administracion(db):
     assert Ajustes.cargar().respaldos_meses == 24  # 12 meses no se vale: no guardó nada
     datos.update(respaldos_meses="24", hxh_inactividad_min="3")
     assert c.post(f"/admin/nucleo/ajustes/1/change/", datos).status_code == 302
-    assert "Planta Demo" in c.get("/").content.decode()
+    assert "Planta 2emo" in c.get("/").content.decode()
 
 
 def test_nombre_y_objetivo(db):

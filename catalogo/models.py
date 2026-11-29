@@ -5,8 +5,8 @@ from django.db import models
 
 
 class Planta(models.Model):
-    codigo = models.CharField("código", max_length=10, unique=True, help_text="Ej. G, D")
-    nombre = models.CharField(max_length=60, help_text="Ej. Planta G")
+    codigo = models.CharField("código", max_length=10, unique=True, help_text="Ej. P1, P2")
+    nombre = models.CharField(max_length=60, help_text="Ej. Planta 1")
     activa = models.BooleanField(default=True)
     orden = models.PositiveSmallIntegerField(default=0, help_text="Orden en el switch y en los reportes.")
 

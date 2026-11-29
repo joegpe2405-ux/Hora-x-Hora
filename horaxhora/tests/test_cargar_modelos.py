@@ -21,7 +21,7 @@ def test_crea_modelos_con_sus_lineas(db, tmp_path):
                                                   "AX10,TODAS\n"))
     assert _lineas("CMR2 1.0") == ["LIN2"]
     assert _lineas("VELA 1.5") == ["LIN2", "LIN3"]
-    assert len(_lineas("AX10")) == 7  # TODAS = todas las líneas de todas las plantas (G + LIN5 de D)
+    assert len(_lineas("AX10")) == 7  # TODAS = todas las líneas de todas las plantas (Planta 1 + LIN5 de la Planta 2)
 
 
 def test_es_idempotente_y_reactiva(db, tmp_path):

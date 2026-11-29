@@ -27,13 +27,13 @@ class Migration(migrations.Migration):
                 (
                     "codigo",
                     models.CharField(
-                        help_text="Ej. G, D",
+                        help_text="Ej. P1, P2",
                         max_length=10,
                         unique=True,
                         verbose_name="código",
                     ),
                 ),
-                ("nombre", models.CharField(help_text="Ej. Planta G", max_length=60)),
+                ("nombre", models.CharField(help_text="Ej. Planta 1", max_length=60)),
                 ("activa", models.BooleanField(default=True)),
                 (
                     "orden",
