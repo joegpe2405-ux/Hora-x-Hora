@@ -1,0 +1,21 @@
+{% extends "admin/base_site.html" %}
+{% block breadcrumbs %}<div class="breadcrumbs"><a href="{% url 'admin:index' %}">Inicio</a> › <a href="{% url 'admin:cuentas_usuario_changelist' %}">Usuarios</a> › <a href="{% url 'admin:cuentas_usuario_change' obj.pk %}">{{ obj }}</a> › Eliminar</div>{% endblock %}
+{% block content %}
+<h1>«{{ obj }}» no se puede borrar todavía</h1>
+<p>Tiene registros a su nombre. Si se borrara, esas hojas o folios se quedarían sin saber quién los capturó:</p>
+<ul>{% for nombre, n in registros.items %}<li><strong>{{ n }}</strong> {{ nombre|lower }}</li>{% endfor %}</ul>
+
+<h2>¿Qué puedes hacer?</h2>
+<ul>
+  <li><strong>Desactivarlo</strong> (botón de abajo): ya no puede entrar ni aparece para capturar, y su historial se conserva. Se puede volver a activar.</li>
+</ul>
+{% if obj.is_active %}
+<form method="post">{% csrf_token %}
+  <input type="submit" value="Desactivarlo">
+  <a href="{% url 'admin:cuentas_usuario_change' obj.pk %}" class="button cancel-link">No, regresar</a>
+</form>
+{% else %}
+<p><strong>Este usuario ya está desactivado.</strong></p>
+<p><a href="{% url 'admin:cuentas_usuario_change' obj.pk %}" class="button cancel-link">Regresar</a></p>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,39 @@
+{% extends "horaxhora/base.html" %}{% load estaticos %}
+{% block titulo %}Entrar — Hora x Hora{% endblock %}
+{% block body_class %}captura{% endblock %}
+{% block estilos %}<style>
+  .entrar-hxh .campo { max-width: 310px; }
+  .entrar-hxh #usuario { font-size: 1.6rem; width: 310px; padding: 10px 14px; box-sizing: border-box; }
+  .entrar-hxh .pin-input { box-sizing: border-box; }
+  .entrar-hxh .teclado button[type=submit] { font-size: 1.3rem; }
+</style>{% endblock %}
+{% block contenido %}
+<img class="logo-captura" src="{% estatico 'img/logo.jpg' %}" alt="Logo de la empresa">
+<h1>Hora x Hora</h1>
+<p class="sub">Entra con tu usuario y tu PIN.</p>
+{% if error %}<p class="caja-error">{{ error }}</p>{% endif %}
+<form method="post" autocomplete="off" class="entrar-hxh">
+  {% csrf_token %}
+  <input type="hidden" name="next" value="{{ next }}">
+  <div class="campo"><label for="usuario">Usuario</label>
+    <input id="usuario" name="usuario" value="{{ usuario }}" required {% if not usuario %}autofocus{% endif %}
+           autocapitalize="none" autocorrect="off" spellcheck="false"></div>
+  <div class="campo"><label for="pin">PIN</label>
+    <input class="pin-input" id="pin" name="pin" type="password" inputmode="none" maxlength="128" required {% if usuario %}autofocus{% endif %}>
+    {# inputmode="none": el celular o tableta no abre su teclado encima del PAD; un teclado físico sí escribe #}</div>
+  <div class="teclado">
+    {% for n in "123456789" %}<button type="button" class="btn" data-n="{{ n }}">{{ n }}</button>{% endfor %}
+    <button type="button" class="btn" data-borrar aria-label="Borrar">⌫</button>
+    <button type="button" class="btn" data-n="0">0</button>
+    <button type="submit" class="btn btn-primario">Entrar</button>
+  </div>
+</form>
+{% endblock %}
+{% block scripts %}
+<script>
+  // Teclado en pantalla para el PIN (en la PC o tableta de captura); un teclado físico también sirve.
+  const pin = document.getElementById("pin");
+  document.querySelectorAll(".teclado [data-n]").forEach(b => b.onclick = () => { pin.value += b.dataset.n; pin.focus(); });
+  document.querySelector("[data-borrar]").onclick = () => { pin.value = pin.value.slice(0, -1); pin.focus(); };
+</script>
+{% endblock %}

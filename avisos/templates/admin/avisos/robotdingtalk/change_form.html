@@ -1,0 +1,26 @@
+{% extends "admin/change_form.html" %}
+{% block extrastyle %}{{ block.super }}
+<style>
+  /* Los botones se ven igual que «Historia» */
+  .object-tools .boton-aviso { display: block; float: left; padding: 3px 12px; border: 0; cursor: pointer;
+    background: var(--object-tools-bg); color: var(--object-tools-fg); font: inherit; font-size: 0.6875rem;
+    font-weight: 400; text-transform: uppercase; letter-spacing: 0.5px; border-radius: 15px; }
+  .object-tools .boton-aviso:hover { background-color: var(--object-tools-hover-bg); }
+  #id_dias { display: flex; flex-wrap: wrap; gap: 4px 16px; }
+  #id_dias li { list-style: none; }
+</style>
+{% endblock %}
+{% block object-tools-items %}
+  {% if original.pk %}
+  <li>
+    <form method="post" action="{% url 'admin:avisos_robot_prueba' original.pk %}">
+      {% csrf_token %}
+      <button type="submit" class="boton-aviso"
+              title="Manda ahora al grupo el reporte de la última hora, marcado como PRUEBA. Guarda antes tus cambios.">
+        Enviar mensaje de prueba</button>
+    </form>
+  </li>
+  <li><a href="{% url 'admin:avisos_robot_vista' original.pk %}">Ver cómo se ve el reporte</a></li>
+  {% endif %}
+  {{ block.super }}
+{% endblock %}

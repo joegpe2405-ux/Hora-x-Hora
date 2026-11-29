@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block titulo %}Sin acceso{% endblock %}
+{% block contenido %}
+<div class="panel" style="text-align:center;padding:40px 20px;max-width:640px;margin:6vh auto 0">
+  <h1>Tu usuario no tiene acceso a esta pantalla</h1>
+  <p class="sub">Si lo necesitas, pídelo al administrador de la plataforma.</p>
+  <a class="btn btn-primario" href="{% url 'inicio' %}">Volver al inicio</a>
+</div>
+{% endblock %}

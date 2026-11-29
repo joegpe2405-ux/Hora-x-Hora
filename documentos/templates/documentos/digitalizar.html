@@ -1,0 +1,64 @@
+{% extends "base.html" %}{% load estaticos %}
+{% block titulo %}Digitalizar Documentos{% endblock %}
+{% block estilos %}<link rel="stylesheet" href="{% estatico 'documentos/documentos.css' %}">{% endblock %}
+{% block contenido %}
+<h1>Digitalizar documento</h1>
+<form id="form-doc" class="doc-form" method="post" action="{% url 'documentos:digitalizar' %}" novalidate
+      data-max-hojas="{{ max_hojas }}">
+  {% csrf_token %}
+  <section class="panel doc-paso">
+    <h2><span class="doc-num">1</span> ¿Qué documento es?</h2>
+    <div class="doc-campos">
+      <div class="campo">
+        <label for="id_tipo">{{ form.tipo.label }}</label>
+        {{ form.tipo }}
+      </div>
+      <div class="campo">
+        <label for="id_fecha">{{ form.fecha.label }}</label>
+        {{ form.fecha }}
+      </div>
+      <div class="campo">
+        <label for="id_linea">{{ form.linea.label }}</label>
+        <select name="linea" id="id_linea" required>
+          <option value="">Elige…</option>
+          {% for planta, lineas in form.lineas_por_planta %}
+          <optgroup label="{{ planta }}">{% for l in lineas %}<option value="{{ l.pk }}">{{ l.codigo }}</option>{% endfor %}</optgroup>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="campo">
+        <label for="id_turno">{{ form.turno.label }}</label>
+        {{ form.turno }}
+      </div>
+    </div>
+  </section>
+
+  <section class="panel doc-paso">
+    <h2><span class="doc-num">2</span> Foto del documento</h2>
+    <p class="sub">Pon la hoja sobre una mesa con buena luz y que salga completa. Si tiene varias hojas, toma una foto de cada una.</p>
+    <div id="hojas" class="doc-hojas" aria-live="polite"></div>
+    <div class="doc-botones-foto">
+      <label class="btn btn-primario btn-grande doc-camara">
+        <input type="file" id="camara" accept="image/*" capture="environment" hidden>
+        <span id="txt-camara">📷 Tomar foto</span>
+      </label>
+      <label class="btn doc-galeria">
+        <input type="file" id="galeria" accept="image/*" multiple hidden>
+        🖼 Elegir de la galería
+      </label>
+    </div>
+    <fieldset class="doc-modo">
+      <legend class="sub">Cómo se guarda</legend>
+      <label><input type="radio" name="modo" value="escaneado" checked> Escaneado (blanco y negro, pesa menos)</label>
+      <label><input type="radio" name="modo" value="color"> A color</label>
+    </fieldset>
+  </section>
+
+  <div id="errores" class="caja-error" hidden></div>
+  <div class="doc-guardar">
+    <a class="btn" href="{% url 'inicio' %}">Cancelar</a>
+    <button type="submit" id="guardar" class="btn btn-primario btn-grande">Guardar documento</button>
+  </div>
+</form>
+{% endblock %}
+{% block scripts %}<script src="{% estatico 'documentos/digitalizar.js' %}"></script>{% endblock %}

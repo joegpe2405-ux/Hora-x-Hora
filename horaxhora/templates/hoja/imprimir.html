@@ -1,0 +1,51 @@
+{% load estaticos %}<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <title>{{ linea }} {{ fecha|date:"d/m/Y" }} — Hora x Hora</title>
+  <link rel="icon" href="{% estatico 'img/logo.jpg' %}">
+  <link rel="stylesheet" href="{% estatico 'css/app.css' %}">
+  <style>
+    body { background: #fff; }
+    main { max-width: none; }
+    .cab {
+      display: grid; grid-template-columns: auto 1fr auto; gap: 16px; align-items: center;
+      padding-bottom: 8px; margin-bottom: 8px; border-bottom: 2px solid var(--brand);
+    }
+    .cab h1 { margin: 0; font-size: 1.3rem; }
+    .cab .sub { font-size: .85rem; }
+    .logo-impresion { height: 64px; width: 64px; object-fit: contain; }
+    /* Marca de agua en papel: <img> fija (se repite en cada página impresa) */
+    .agua-impresion {
+      position: fixed; top: 50%; left: 50%; width: 360px; transform: translate(-50%, -50%);
+      opacity: .06; pointer-events: none; z-index: 5; mix-blend-mode: multiply;
+    }
+    .firmas { display: flex; gap: 40px; margin: 10px 0 20px; }
+    .firmas div { flex: 1; border-top: 1px solid #000; padding-top: 4px; font-size: 12px; }
+  </style>
+</head>
+<body>
+<main>
+  <p class="no-print"><button class="btn btn-primario" onclick="print()">Imprimir</button></p>
+  <img class="agua-impresion" src="{% estatico 'img/logo.jpg' %}" alt="" aria-hidden="true">
+  <div class="cab">
+    <img class="logo-impresion" src="{% estatico 'img/logo.jpg' %}" alt="Logo de la empresa">
+    <div>
+      <h1>Tabla de gestión de la producción — {{ linea }}</h1>
+      <div class="sub">{{ linea.planta }} · Hora x Hora · Registro hora por hora de producción</div>
+    </div>
+    <strong>Fecha de producción:<br>{{ fecha|date:"d/m/Y" }}</strong>
+  </div>
+  {% for h in hojas %}{% with hoja=h.hoja filas=h.filas tipos=h.tipos categorias=h.categorias total_paros=h.total_paros ultima=h.ultima %}
+  <section>
+    <h2>Turno {{ hoja.turno }} · Modelo: {{ hoja.modelo|default:"—" }} · Supervisor: {{ hoja.supervisor|default:"—" }} · {{ hoja.get_estado_display }}</h2>
+    {% include "hoja/_tabla.html" %}
+    <div class="firmas">
+      <div>Líder de turno: {{ hoja.confirmada_lider_por|default:"" }}</div>
+      <div>Gerente de producción: {{ hoja.confirmada_gerente_por|default:"" }}</div>
+    </div>
+  </section>
+  {% endwith %}{% endfor %}
+</main>
+</body>
+</html>

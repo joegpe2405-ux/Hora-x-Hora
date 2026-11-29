@@ -1,0 +1,25 @@
+{% extends "horaxhora/base.html" %}
+{% load reportes_tags %}
+{% block titulo %}Tablero — Hora x Hora{% endblock %}
+{% block head %}<meta http-equiv="refresh" content="60">{% endblock %}
+{% block contenido %}
+<h1>Tablero del turno actual <span class="sub" style="font-size:1rem;font-weight:400">· actualizado {{ ahora|date:"H:i" }} · se refresca cada minuto</span></h1>
+{% regroup tarjetas by linea.planta as grupos %}
+{% for g in grupos %}
+{% if not planta_actual %}<h2 class="planta-titulo">{{ g.grouper }}</h2>{% endif %}
+<div class="grid grid-3">
+  {% for t in g.list %}
+  <a class="panel tarjeta" style="text-decoration:none;color:inherit" href="{% url 'hoja:detalle' t.linea.codigo t.hoja.fecha|date:'Y-m-d' t.hoja.turno %}">
+    <h3>{{ t.linea }} <span class="chip chip-{{ t.hoja.estado }}">T{{ t.hoja.turno }}</span></h3>
+    <div class="sub">Hora actual {{ t.actual }} · Modelo {{ t.hoja.modelo|default:"—" }}</div>
+    <div class="grande">{{ t.real }} <span class="sub" style="font-size:1rem">/ {{ t.meta }} meta</span></div>
+    <div class="pista"><div class="relleno" style="width:{{ t.avance|ancho }}%;background:{% if t.avance is None %}var(--empty){% elif t.avance >= 1 %}var(--ok){% else %}var(--bad){% endif %}"></div></div>
+    <div>{% if t.avance is None %}<span class="sub">Sin capturas aún</span>{% else %}Cumplimiento <strong>{{ t.avance|pct }}</strong>{% endif %} · Meta del turno {{ t.meta_turno }}</div>
+    {% if t.pendientes %}<div class="caja-aviso" style="margin:8px 0 0;padding:6px 10px">{{ t.pendientes|length }} hora{{ t.pendientes|pluralize }} sin capturar</div>{% endif %}
+  </a>
+  {% endfor %}
+</div>
+{% empty %}
+<p class="sub">No hay líneas activas en esta planta.</p>
+{% endfor %}
+{% endblock %}

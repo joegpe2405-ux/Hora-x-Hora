@@ -1,0 +1,18 @@
+{% extends "base.html" %}{% load estaticos %}
+{% block titulo %}Desensamble{% endblock %}
+{% block estilos %}<link rel="stylesheet" href="{% estatico 'desensamble/desensamble.css' %}">{% endblock %}
+{% block rol_actual %}{% if des_rol_nombre %}<small>{{ des_rol_nombre }}</small>{% endif %}{% endblock %}
+{% block subbarra %}
+{% if des_pestanas %}
+<nav class="subbar" aria-label="Desensamble">
+  {% for url, texto in des_pestanas %}
+    <a href="{% url url %}" class="{% if request.resolver_match.view_name == url or request.resolver_match.view_name == url|add:"_detalle" %}activo{% endif %}">{{ texto }}</a>
+  {% endfor %}
+  {% if des_puede_buscar %}
+  <form class="buscador" action="{% url 'desensamble:buscar' %}" method="get">
+    <input name="q" inputmode="numeric" placeholder="Buscar folio…" aria-label="Buscar folio" autocomplete="off">
+  </form>
+  {% endif %}
+</nav>
+{% endif %}
+{% endblock %}

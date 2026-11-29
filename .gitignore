@@ -1,0 +1,26 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+staticfiles/
+
+# Bases de datos: nunca se suben (la real, la demo y las copias de rescate)
+*.sqlite3
+*.sqlite3-*
+db.sqlite3*
+*.abierta
+rescate/
+respaldos/
+
+# Secretos y datos personales
+secreto.txt
+.env
+# Lista de líderes con sus PIN: no se sube a git
+scripts/lideres.csv
+
+# Registros y archivos que genera la plataforma
+plataforma.log
+*.log
+# Documentos digitalizados que esperan a que la red responda
+documentos_pendientes/
+archivo-horaxhora/

@@ -1,0 +1,84 @@
+{% extends "desensamble/base.html" %}
+{% block titulo %}Folio {{ folio.numero }}{% endblock %}
+{% block contenido %}
+<div class="encabezado">
+  <div><h1>Folio {{ folio.numero }}</h1><p class="tenue">Desensamble — captura cuántas piezas de cada componente van a scrap y cuántas se recuperan</p></div>
+  <a class="btn" href="{% url 'desensamble:por_desensamblar' %}">← Volver</a>
+</div>
+{% include "folios/_pasos.html" %}
+<div class="caja">{% include "folios/_resumen.html" %}</div>
+
+{% if error %}<div class="caja-error">{{ error }}</div>{% endif %}
+<form method="post" class="caja" id="cierre" autocomplete="off">
+  {% csrf_token %}
+  <h2>Componentes</h2>
+  <table class="tabla-d tabla-captura">
+    <thead><tr><th>Componente</th><th>No. de parte</th>
+      {% if folio.es_raw %}<th>Disposición de Calidad</th>{% endif %}<th class="num">Cantidad</th>
+      <th class="num">Scrap</th><th class="num">Recuperadas</th><th>Cuenta</th></tr></thead>
+    <tbody>
+    {% for x in componentes %}
+      <tr data-cantidad="{{ x.c.cantidad }}">
+        <td>{{ x.c.nombre }}</td><td class="mono">{{ x.c.no_parte }}</td>
+        {% if folio.es_raw %}<td>{% if x.c.disposicion %}<span class="chip chip-{{ x.c.disposicion|lower }}">{{ x.c.get_disposicion_display }}</span>{% else %}<span class="tenue">Sin capturar</span>{% endif %}</td>{% endif %}<td class="num"><strong>{{ x.c.cantidad }}</strong></td>
+        <td class="num"><input class="num captura" name="scrap_{{ x.c.pk }}" value="{{ x.scrap }}" inputmode="numeric" data-par="rec"></td>
+        <td class="num"><input class="num captura" name="rec_{{ x.c.pk }}" value="{{ x.rec }}" inputmode="numeric" data-par="scrap"></td>
+        <td class="cuenta"></td>
+      </tr>
+    {% endfor %}
+    </tbody>
+    <tfoot><tr><th colspan="{% if folio.es_raw %}4{% else %}3{% endif %}">Total</th><th class="num" id="t-scrap">0</th><th class="num" id="t-rec">0</th><th></th></tr></tfoot>
+  </table>
+  <label>Observaciones (opcional)<textarea name="obs" rows="2">{{ obs }}</textarea></label>
+  <div class="acciones">
+    <span class="tenue" id="pendientes"></span>
+    <button class="btn btn-primario btn-xl" id="cerrar" disabled>Cerrar folio y pasar a Final</button>
+  </div>
+</form>
+{% endblock %}
+{% block scripts %}
+<script>
+(function () {
+  const filas = [...document.querySelectorAll('#cierre tbody tr')];
+  const num = (v) => /^\d+$/.test(v.trim()) ? parseInt(v, 10) : null;
+  function revisar() {
+    let pendientes = 0, ts = 0, tr = 0;
+    filas.forEach((f) => {
+      const [s, r] = f.querySelectorAll('input.captura');
+      const cant = +f.dataset.cantidad, vs = num(s.value), vr = num(r.value), celda = f.querySelector('.cuenta');
+      ts += vs || 0; tr += vr || 0;
+      if (vs === null || vr === null) { celda.textContent = 'Falta capturar'; celda.className = 'cuenta'; pendientes++; return; }
+      const dif = cant - vs - vr;
+      celda.textContent = dif === 0 ? 'Coincide' : dif > 0 ? `Faltan ${dif}` : `Sobran ${-dif}`;
+      celda.className = 'cuenta ' + (dif === 0 ? 'ok' : 'mal');
+      if (dif) pendientes++;
+    });
+    document.getElementById('t-scrap').textContent = ts;
+    document.getElementById('t-rec').textContent = tr;
+    document.getElementById('cerrar').disabled = pendientes > 0;
+    document.getElementById('pendientes').textContent = pendientes ? `${pendientes} componente(s) sin cuadrar` : 'Todo coincide';
+  }
+  filas.forEach((f) => {
+    const cant = +f.dataset.cantidad;
+    f.querySelectorAll('input.captura').forEach((inp) => {
+      // Al escribir un lado se llena solo el otro con lo que falta, mientras nadie lo haya tocado
+      inp.addEventListener('input', () => {
+        inp.dataset.tocado = '1';
+        const otro = f.querySelector(`input[name^="${inp.dataset.par}_"]`), v = num(inp.value);
+        if (!otro.dataset.tocado && v !== null && v <= cant) otro.value = cant - v;
+        revisar();
+      });
+      if (inp.value) inp.dataset.tocado = '1';
+    });
+  });
+  document.getElementById('cierre').addEventListener('keydown', (ev) => {
+    if (ev.key !== 'Enter' || !ev.target.classList.contains('captura')) return;
+    ev.preventDefault();
+    const todos = [...document.querySelectorAll('input.captura')];
+    const sig = todos[todos.indexOf(ev.target) + 1];
+    if (sig) { sig.focus(); sig.select(); }
+  });
+  revisar();
+})();
+</script>
+{% endblock %}

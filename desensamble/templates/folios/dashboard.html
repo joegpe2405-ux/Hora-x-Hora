@@ -1,0 +1,78 @@
+{% extends "desensamble/base.html" %}
+{% block titulo %}Dashboard{% endblock %}
+{% block contenido %}
+<div class="encabezado">
+  <div><h1>Dashboard</h1><p class="tenue">Por fecha de producción. Sin filtros muestra los últimos 30 días. Los folios cancelados no cuentan.</p></div>
+</div>
+{% include "folios/_filtros.html" %}
+
+<div class="kpis">
+  <div class="kpi"><small>Folios</small><strong>{{ k.total }}</strong><span>{{ k.piezas }} piezas</span></div>
+  <div class="kpi kpi-V2"><small>En Validación 2</small><strong>{{ k.en_v2 }}</strong><span>esperan a Calidad</span></div>
+  <div class="kpi kpi-DES"><small>En Desensamble</small><strong>{{ k.en_des }}</strong><span>esperan captura</span></div>
+  <div class="kpi kpi-FIN"><small>Finalizados</small><strong>{{ k.finales }}</strong><span>{{ k.cancelados }} cancelados</span></div>
+  <div class="kpi"><small>Recuperación</small><strong>{% if k.pct_recuperacion is not None %}{{ k.pct_recuperacion }}%{% else %}—{% endif %}</strong>
+    <span>{{ k.recuperadas }} recuperados · {{ k.scrap }} scrap</span></div>
+  <div class="kpi"><small>Tiempo promedio</small><strong>{% if k.t_des is not None %}{{ k.t_des }} h{% else %}—{% endif %}</strong>
+    <span>en Desensamble · {% if k.t_v2 is not None %}{{ k.t_v2 }} h{% else %}—{% endif %} en Validación 2</span></div>
+</div>
+
+<div class="leyenda"><span><i class="c-scrap"></i> Scrap</span><span><i class="c-rec"></i> Recuperar / recuperado</span></div>
+
+<div class="rejilla">
+  <section class="caja">
+    <h2>Fallas más frecuentes <small class="tenue">— piezas, según el veredicto de Calidad{% if filtros.operacion %}; solo las de la operación elegida{% endif %}</small></h2>
+    {% for f in k.pareto %}
+    <div class="barra-fila"><span class="barra-nombre" title="{{ f.nombre }}">{{ f.nombre }}</span>
+      <span class="barra-pista"><i class="c-scrap" style="width:{{ f.ancho_scrap|stringformat:'.1f' }}%"></i><i class="c-rec" style="width:{{ f.ancho_recuperar|stringformat:'.1f' }}%"></i></span>
+      <span class="barra-valor">{{ f.total }}</span></div>
+    {% empty %}<p class="tenue">Sin datos en este periodo.</p>{% endfor %}
+  </section>
+
+  <section class="caja">
+    <h2>Resultado por modelo <small class="tenue">— componentes, folios finalizados</small></h2>
+    {% for f in k.por_modelo %}
+    <div class="barra-fila"><span class="barra-nombre">{{ f.nombre }}</span>
+      <span class="barra-pista"><i class="c-scrap" style="width:{{ f.ancho_scrap|stringformat:'.1f' }}%"></i><i class="c-rec" style="width:{{ f.ancho_recuperar|stringformat:'.1f' }}%"></i></span>
+      <span class="barra-valor">{{ f.total }} <small>{{ f.pct }}% rec.</small></span></div>
+    {% empty %}<p class="tenue">Aún no hay folios finalizados en este periodo.</p>{% endfor %}
+  </section>
+
+  <section class="caja">
+    <h2>Resultado por línea <small class="tenue">— componentes, folios finalizados</small></h2>
+    {% for f in k.por_linea %}
+    <div class="barra-fila"><span class="barra-nombre">{{ f.nombre }}</span>
+      <span class="barra-pista"><i class="c-scrap" style="width:{{ f.ancho_scrap|stringformat:'.1f' }}%"></i><i class="c-rec" style="width:{{ f.ancho_recuperar|stringformat:'.1f' }}%"></i></span>
+      <span class="barra-valor">{{ f.total }} <small>{{ f.pct }}% rec.</small></span></div>
+    {% empty %}<p class="tenue">Aún no hay folios finalizados en este periodo.</p>{% endfor %}
+  </section>
+
+  <section class="caja">
+    <h2>Componentes con más scrap <small class="tenue">— piezas</small></h2>
+    {% for f in k.comp_scrap %}
+    <div class="barra-fila"><span class="barra-nombre" title="{{ f.nombre }} · {{ f.no_parte }}">{{ f.nombre }} <small class="mono">{{ f.no_parte }}</small></span>
+      <span class="barra-pista"><i class="c-scrap" style="width:{{ f.ancho|stringformat:'.1f' }}%"></i></span>
+      <span class="barra-valor">{{ f.total }}</span></div>
+    {% empty %}<p class="tenue">Aún no hay scrap registrado en este periodo.</p>{% endfor %}
+  </section>
+
+  <section class="caja ancho-completo">
+    <h2>Piezas enviadas por día <small class="tenue">— fecha de producción · promedio {{ k.promedio_dia }} por día · gris: aún sin veredicto de Calidad</small></h2>
+    {% if k.dias %}
+    <div class="columnas-dia">
+      {% for d in k.dias %}
+      <div class="col-dia" title="{{ d.fecha|date:'d/m/Y' }}: {{ d.total }} piezas en {{ d.folios }} folio(s) · {{ d.scrap }} a scrap · {{ d.recuperar }} a recuperar{% if d.sin_plan %} · {{ d.sin_plan }} sin veredicto{% endif %}">
+        <span class="col-valor">{{ d.total }}</span>
+        <span class="col-pila">
+          {% if d.sin_plan %}<i class="c-sin" style="height:{{ d.alto_sin|stringformat:'.1f' }}%"></i>{% endif %}
+          {% if d.recuperar %}<i class="c-rec" style="height:{{ d.alto_rec|stringformat:'.1f' }}%"></i>{% endif %}
+          {% if d.scrap %}<i class="c-scrap" style="height:{{ d.alto_scrap|stringformat:'.1f' }}%"></i>{% endif %}
+        </span>
+        <small>{{ d.fecha|date:"d/m" }}</small>
+      </div>
+      {% endfor %}
+    </div>
+    {% else %}<p class="tenue">Sin datos en este periodo.</p>{% endif %}
+  </section>
+</div>
+{% endblock %}

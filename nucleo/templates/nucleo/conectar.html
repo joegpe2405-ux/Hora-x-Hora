@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block titulo %}Abrir en celular{% endblock %}
+{% block contenido %}
+<div class="panel conectar">
+  <h1>Abrir en otra PC o celular</h1>
+  <p class="sub">Conéctate a la misma red de la planta y escanea el código con la cámara del celular.</p>
+  <div class="conectar-qr">{{ qr|safe }}</div>
+  <div class="conectar-links">
+    <div><span class="etiqueta">Link principal</span><a class="link-grande" href="{{ d.ip }}">{{ d.ip }}</a></div>
+    <div><span class="etiqueta">Con nombre (si tu equipo lo reconoce)</span><a href="{{ d.nombre }}">{{ d.nombre }}</a></div>
+    <div><span class="etiqueta">Nombre de la PC</span><a href="{{ d.equipo }}">{{ d.equipo }}</a></div>
+  </div>
+  <p class="nota">Si no abre: revisa que el celular esté en el Wi-Fi de la planta (no en datos ni en la red de invitados).</p>
+</div>
+{% endblock %}

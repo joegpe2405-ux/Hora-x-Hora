@@ -1,0 +1,42 @@
+<form class="filtros caja no-imprimir" method="get">
+  {% if con_numero %}<label>Folio <input name="q" value="{{ filtros.q }}" inputmode="numeric" placeholder="Número" autocomplete="off" size="8"></label>{% endif %}
+  <label>Desde <input type="date" name="desde" value="{{ filtros.desde }}"></label>
+  <label>Hasta <input type="date" name="hasta" value="{{ filtros.hasta }}"></label>
+  <label>Línea <select name="linea" data-filtro-linea><option value="">Todas</option>
+    {% for l in lineas %}<option value="{{ l.pk }}" {% if filtros.linea == l.pk|stringformat:"s" %}selected{% endif %}>{{ l }}</option>{% endfor %}
+  </select></label>
+  <label>Modelo <select name="modelo"><option value="">Todos</option>
+    {% for m in modelos %}<option value="{{ m.pk }}" {% if filtros.modelo == m.pk|stringformat:"s" %}selected{% endif %}>{{ m }}</option>{% endfor %}
+  </select></label>
+  <label>Operación <select name="operacion" data-filtro-operacion><option value="">Todas</option>
+    {% for linea, ops in operaciones.items %}<optgroup label="{{ linea.codigo }}" data-linea="{{ linea.pk }}">
+      {% for op in ops %}<option value="{{ op.pk }}" {% if filtros.operacion == op.pk|stringformat:"s" %}selected{% endif %}>{{ op }}</option>{% endfor %}
+    </optgroup>{% endfor %}
+  </select></label>
+  {% if con_etapa %}
+  <label>Etapa <select name="etapa"><option value="">Todas</option>
+    {% for v, t in etapas %}<option value="{{ v }}" {% if filtros.etapa == v %}selected{% endif %}>{{ t }}</option>{% endfor %}
+  </select></label>
+  {% endif %}
+  {% if con_numero %}<label class="casilla"><input type="checkbox" name="mios" value="1" {% if filtros.mios %}checked{% endif %}> Solo los que yo levanté</label>{% endif %}
+  <button class="btn btn-primario">Filtrar</button>
+  <a class="btn btn-ghost" href="?">Limpiar</a>
+</form>
+<script>
+/* Operación: con una línea elegida, solo se ven las operaciones de esa línea (cada línea tiene las suyas) */
+(function () {
+  var form = document.currentScript.previousElementSibling;
+  var linea = form.querySelector("[data-filtro-linea]"), op = form.querySelector("[data-filtro-operacion]");
+  function ajustar() {
+    op.querySelectorAll("optgroup").forEach(function (g) {
+      var ver = !linea.value || g.dataset.linea === linea.value;
+      g.hidden = !ver;
+      g.querySelectorAll("option").forEach(function (o) { o.disabled = !ver; });
+    });
+    var elegida = op.options[op.selectedIndex];
+    if (elegida && elegida.disabled) op.value = "";
+  }
+  linea.addEventListener("change", ajustar);
+  ajustar();
+})();
+</script>

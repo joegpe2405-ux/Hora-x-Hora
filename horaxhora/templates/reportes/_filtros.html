@@ -1,0 +1,25 @@
+<form method="get" class="filtros no-print">
+  <label>Desde <input type="date" name="desde" value="{{ desde|date:'Y-m-d' }}"></label>
+  <label>Hasta <input type="date" name="hasta" value="{{ hasta|date:'Y-m-d' }}"></label>
+  <label>Línea
+    <select name="linea">
+      <option value="">Todas</option>
+      {% for l in todas_lineas %}<option value="{{ l.codigo }}" {% if l.codigo in lineas_sel %}selected{% endif %}>{{ l }}</option>{% endfor %}
+    </select>
+  </label>
+  <label>Turno
+    <select name="turno">
+      <option value="">Ambos</option>
+      <option value="1" {% if turno == 1 %}selected{% endif %}>Turno 1</option>
+      <option value="2" {% if turno == 2 %}selected{% endif %}>Turno 2</option>
+    </select>
+  </label>
+  {% block extra %}{% endblock %}
+  {% if agrupaciones %}
+  <label>Agrupar por
+    <select name="por">{% for k, n in agrupaciones %}<option value="{{ k }}" {% if k == por %}selected{% endif %}>{{ n }}</option>{% endfor %}</select>
+  </label>
+  {% endif %}
+  <button class="btn btn-primario" type="submit">Aplicar</button>
+  <button class="btn" type="submit" name="formato" value="xlsx">Exportar a Excel</button>
+</form>

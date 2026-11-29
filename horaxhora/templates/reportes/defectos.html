@@ -1,0 +1,23 @@
+{% extends "horaxhora/base.html" %}
+{% load reportes_tags %}
+{% block titulo %}Defectos — Hora x Hora{% endblock %}
+{% block contenido %}
+<h1>Defectos (NG)</h1>
+{% include "reportes/_filtros.html" %}
+<div class="hora-cab">
+  <div class="dato"><div class="k">Piezas NG</div><div class="v">{{ total.ng }}</div></div>
+  <div class="dato"><div class="k">Piezas buenas</div><div class="v">{{ total.buenas }}</div></div>
+  <div class="dato"><div class="k">Piezas en total</div><div class="v">{{ total.total }}</div></div>
+  <div class="dato"><div class="k">Calidad (FTQ)</div><div class="v">{{ total.calidad|pct }}</div></div>
+</div>
+<section class="panel">
+  <h2 style="margin-top:0">Pareto de defectos</h2>
+  <div class="barras">
+    {% for nombre, piezas in pareto %}
+    <div class="barra"><span>{{ nombre }}</span>
+      <div class="pista"><div class="relleno bajo" style="width:{{ piezas|ancho:maximo }}%"></div></div>
+      <span class="valor">{{ piezas }}</span></div>
+    {% empty %}<p class="sub">Sin defectos registrados en este periodo.</p>{% endfor %}
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,17 @@
+{% extends "base.html" %}{% load estaticos %}
+{% block titulo %}Entrar — {{ plataforma_nombre }}{% endblock %}
+{% block contenido %}
+<form class="panel entrar" method="post" autocomplete="off">
+  {% csrf_token %}
+  <input type="hidden" name="next" value="{{ next }}">
+  <img class="logo-entrar" src="{% estatico 'img/logo.jpg' %}" alt="Logo de la empresa">
+  <h1>Entrar</h1>
+  <p class="sub">Con tu usuario y tu PIN.</p>
+  {% if error %}<div class="caja-error">{{ error }}</div>{% endif %}
+  <div class="campo"><label for="usuario">Usuario</label>
+    <input id="usuario" name="usuario" value="{{ usuario }}" required autofocus autocapitalize="none"></div>
+  <div class="campo"><label for="pin">PIN</label>
+    <input id="pin" name="pin" type="password" inputmode="numeric" maxlength="128" required></div>
+  <button class="btn btn-primario">Entrar</button>
+</form>
+{% endblock %}

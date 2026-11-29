@@ -1,0 +1,50 @@
+{% extends "horaxhora/base.html" %}
+{% load reportes_tags %}
+{% block titulo %}OEE — Hora x Hora{% endblock %}
+{% block contenido %}
+<h1>Eficiencia (OEE)</h1>
+{% include "reportes/_filtros.html" %}
+
+<div class="hora-cab">
+  <div class="dato"><div class="k">Eficiencia</div><div class="v">{{ total.eficiencia|pct }}</div></div>
+  <div class="dato"><div class="k">Objetivo</div><div class="v">{{ objetivo|pct }}</div></div>
+  <div class="dato"><div class="k">Buenas / Meta</div><div class="v">{{ total.buenas }} / {{ total.meta }}</div></div>
+  <div class="dato"><div class="k">Disponibilidad</div><div class="v">{{ total.disponibilidad|pct }}</div></div>
+  <div class="dato"><div class="k">Desempeño</div><div class="v">{{ total.desempeno|pct }}</div></div>
+  <div class="dato"><div class="k">Calidad (FTQ)</div><div class="v">{{ total.calidad|pct }}</div></div>
+</div>
+
+<section class="panel">
+  <h2 style="margin-top:0">Eficiencia por grupo <span class="sub" style="font-weight:400">— la línea negra es el objetivo</span></h2>
+  <div class="barras">
+    {% for g, i in grupos %}
+    <div class="barra">
+      <span>{{ g }}</span>
+      <div class="pista">
+        <div class="relleno {% if i.eficiencia >= objetivo %}ok{% else %}bajo{% endif %}" style="width:{{ i.eficiencia|ancho }}%"></div>
+        <div class="objetivo" style="left:{{ objetivo|ancho }}%"></div>
+      </div>
+      <span class="valor">{{ i.eficiencia|pct }}</span>
+    </div>
+    {% empty %}<p class="sub">No hay horas capturadas en este periodo.</p>{% endfor %}
+  </div>
+</section>
+
+<h2>Detalle</h2>
+<div class="scroll-x">
+<table class="tabla">
+  <thead><tr><th>Grupo</th><th>Buenas (real)</th><th>NG</th><th>Total</th><th>Meta</th><th>Eficiencia</th><th>Disponib.</th><th>Desempeño</th><th>Calidad (FTQ)</th><th>Min. paro</th><th>Horas sin justificar</th></tr></thead>
+  <tbody>
+    {% for g, i in grupos %}
+    <tr><td class="txt">{{ g }}</td><td>{{ i.buenas }}</td><td>{{ i.ng }}</td><td>{{ i.total }}</td><td>{{ i.meta }}</td>
+      <td>{{ i.eficiencia|pct }}</td><td>{{ i.disponibilidad|pct }}</td><td>{{ i.desempeno|pct }}</td><td>{{ i.calidad|pct }}</td>
+      <td>{{ i.minutos_paro }}</td><td>{{ i.sin_justificar }}</td></tr>
+    {% endfor %}
+  </tbody>
+  <tfoot><tr><td class="txt">Total</td><td>{{ total.real }}</td><td>{{ total.ng }}</td><td>{{ total.buenas }}</td><td>{{ total.meta }}</td>
+    <td>{{ total.eficiencia|pct }}</td><td>{{ total.disponibilidad|pct }}</td><td>{{ total.desempeno|pct }}</td><td>{{ total.calidad|pct }}</td>
+    <td>{{ total.minutos_paro }}</td><td>{{ total.sin_justificar }}</td></tr></tfoot>
+</table>
+</div>
+<p class="sub">Eficiencia = piezas buenas ÷ meta de las horas capturadas. Disponibilidad = (min. programados − paro) ÷ min. programados. Desempeño = real ÷ capacidad en el tiempo operado. Calidad = buenas ÷ real.</p>
+{% endblock %}

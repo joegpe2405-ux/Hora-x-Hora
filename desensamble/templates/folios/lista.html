@@ -1,0 +1,35 @@
+{% extends "desensamble/base.html" %}
+{% block titulo %}Folios{% endblock %}
+{% block contenido %}
+<div class="encabezado">
+  <div><h1>Folios <span class="contador">{{ pagina.paginator.count }}</span></h1><p class="tenue">Todos los folios, con filtros. La fecha es la de producción.</p></div>
+  <a class="btn" href="{% url 'desensamble:exportar' %}?{{ consulta }}">Exportar a Excel</a>
+</div>
+{% include "folios/_filtros.html" with con_etapa=True %}
+<div class="caja sin-relleno">
+<table class="tabla-d tabla-filas">
+  <thead><tr><th>Folio</th><th>Etapa</th><th>Tipo</th><th>Modelo</th><th>Línea</th><th>Fecha</th><th>Turno</th>
+    <th class="num">Cantidad</th><th>Auditor</th><th>Calidad</th><th>Desensamble</th></tr></thead>
+  <tbody>
+  {% for f in pagina %}
+    <tr>
+      <td><a class="folio-num" href="{% url 'desensamble:detalle' f.pk %}">{{ f.numero }}</a></td>
+      <td><span class="chip etapa-{{ f.etapa }}">{{ f.get_etapa_display }}</span></td>
+      <td>{{ f.get_tipo_display }}</td><td>{{ f.modelo }}</td><td>{{ f.linea }}</td>
+      <td>{{ f.fecha|date:"d/m/Y" }}</td><td>{{ f.get_turno_display }}</td><td class="num">{{ f.cantidad }}</td>
+      <td>{{ f.creado_por }}</td><td>{{ f.validado_por|default:"—" }}</td><td>{{ f.cerrado_por|default:"—" }}</td>
+    </tr>
+  {% empty %}
+    <tr><td colspan="11" class="vacio">No hay folios con esos filtros.</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+</div>
+{% if pagina.paginator.num_pages > 1 %}
+<nav class="paginas">
+  {% if pagina.has_previous %}<a class="btn" href="?{{ consulta }}&p={{ pagina.previous_page_number }}">← Anterior</a>{% endif %}
+  <span>Página {{ pagina.number }} de {{ pagina.paginator.num_pages }}</span>
+  {% if pagina.has_next %}<a class="btn" href="?{{ consulta }}&p={{ pagina.next_page_number }}">Siguiente →</a>{% endif %}
+</nav>
+{% endif %}
+{% endblock %}

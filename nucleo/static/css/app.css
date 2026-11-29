@@ -1,0 +1,425 @@
+:root {
+  --bg: #f4f5f7;
+  --panel: #ffffff;
+  --ink: #1d232b;
+  --muted: #5f6b7a;
+  --line: #d9dee5;
+  --brand: #1f4e79;
+  --brand-ink: #ffffff;
+  --ok: #1e7b45;
+  --ok-bg: #e3f4ea;
+  --bad: #b3261e;
+  --bad-bg: #fbe7e5;
+  --warn: #8a5a00;
+  --warn-bg: #fff3d6;
+  --empty: #eef0f3;
+  --radius: 10px;
+}
+
+* { box-sizing: border-box; }
+html { font-size: 16px; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+a { color: var(--brand); }
+
+.topbar {
+  display: flex; align-items: center; gap: 24px; padding: 10px 20px;
+  background: var(--brand); color: var(--brand-ink);
+}
+.topbar .marca {
+  display: inline-flex; align-items: center; gap: 12px; color: var(--brand-ink); text-decoration: none;
+  font-weight: 700; font-size: 1.15rem; letter-spacing: .02em; white-space: nowrap;
+}
+/* El logo es JPG con fondo blanco: va en una "placa" blanca sobre la barra azul */
+.topbar .logo {
+  height: 40px; width: 40px; object-fit: contain; background: #fff; border-radius: 8px; padding: 2px;
+  box-shadow: 0 1px 3px rgba(0,0,0,.25);
+}
+.topbar .marca span { padding-left: 12px; border-left: 1px solid rgba(255,255,255,.35); }
+.topbar nav { display: flex; gap: 4px; flex-wrap: wrap; }
+.topbar nav a {
+  color: var(--brand-ink); text-decoration: none; padding: 6px 12px; border-radius: 6px; opacity: .85;
+}
+.topbar nav a:hover, .topbar nav a.activo { background: rgba(255,255,255,.15); opacity: 1; }
+.topbar .der { margin-left: auto; display: inline-flex; align-items: center; gap: 10px; }
+.topbar .der form { margin: 0; }
+.topbar .sesion { display: inline-flex; flex-direction: column; line-height: 1.15; text-align: right; font-size: .9rem; }
+.topbar .sesion small { opacity: .8; font-size: .78rem; }
+.btn-claro { background: transparent; color: var(--brand-ink); border-color: rgba(255,255,255,.45); }
+.btn-claro:hover { background: rgba(255,255,255,.12); border-color: #fff; }
+
+/* ---- Plataforma: servicios (arriba) y menú del servicio (segunda barra) ---- */
+.topbar .servicios { display: flex; gap: 4px; flex-wrap: wrap; }
+.topbar .servicios a {
+  color: var(--brand-ink); text-decoration: none; padding: 6px 12px; border-radius: 999px; opacity: .8;
+  border: 1px solid transparent; white-space: nowrap;
+}
+.topbar .servicios a:hover { opacity: 1; background: rgba(255,255,255,.12); }
+.topbar .servicios a.activo { opacity: 1; background: rgba(255,255,255,.18); border-color: rgba(255,255,255,.35); font-weight: 600; }
+.icono-servicio { display: inline-block; width: 1.2em; text-align: center; }
+.subbar {
+  display: flex; gap: 2px; flex-wrap: wrap; align-items: stretch; padding: 0 20px;
+  background: var(--panel); border-bottom: 1px solid var(--line); view-transition-name: subbarra;
+}
+.subbar a {
+  color: var(--muted); text-decoration: none; padding: 10px 14px; font-weight: 600;
+  border-bottom: 3px solid transparent; transition: color var(--suave), border-color var(--suave), background-color var(--suave);
+}
+.subbar a:hover { color: var(--ink); background: #f3f6fa; }
+.subbar a.activo { color: var(--brand); border-bottom-color: var(--brand); }
+.subbar .buscador { margin-left: auto; display: flex; align-items: center; padding: 6px 0; }
+.subbar .buscador input { font-size: .95rem; padding: 6px 10px; border: 1px solid var(--line); border-radius: 6px; width: 160px; }
+::view-transition-group(subbarra) { animation: none; }
+.caja-ok-chica { background: var(--ok-bg); color: var(--ok); padding: 12px 16px; border-radius: 8px; margin-bottom: 12px; font-weight: 600; }
+
+/* ---- Inicio de la plataforma ---- */
+.inicio-cab { text-align: center; margin: 18px 0 26px; }
+.inicio-cab .logo-inicio { display: block; height: 110px; margin: 0 auto 12px; mix-blend-mode: multiply; }
+.inicio-cab h1 { font-size: 2rem; margin: 0 0 6px; }
+.servicios-grid { display: grid; gap: 18px; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); }
+.servicio {
+  display: flex; flex-direction: column; gap: 10px; text-decoration: none; color: inherit; padding: 22px;
+  border-top: 5px solid var(--brand);
+}
+.servicio .servicio-icono {
+  display: grid; place-items: center; width: 52px; height: 52px; border-radius: 12px; font-size: 1.7rem;
+  background: #e3ecf5; color: var(--brand);
+}
+.servicio h2 { margin: 0; font-size: 1.4rem; }
+.servicio p { margin: 0; color: var(--muted); }
+.servicio .pie { margin-top: auto; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.servicio-bloqueado { opacity: .7; border-top-color: var(--muted); }
+.servicio-bloqueado .servicio-icono { background: var(--empty); color: var(--muted); }
+
+/* ---- Entrar ---- */
+.entrar { width: min(400px, 100%); margin: 6vh auto 0; display: flex; flex-direction: column; gap: 14px; padding: 28px; }
+.entrar .logo-entrar { display: block; height: 80px; margin: 0 auto; mix-blend-mode: multiply; }
+.entrar h1 { text-align: center; margin: 0; }
+.entrar p { margin: 0; text-align: center; }
+
+/* Switch de planta */
+.switch-planta label { display: inline-flex; align-items: center; gap: 8px; }
+.switch-planta .switch-etiqueta { font-size: .85rem; opacity: .85; }
+.switch-planta select {
+  font-size: .95rem; font-weight: 600; padding: 5px 10px; border-radius: 6px; min-height: 34px;
+  border: 1px solid rgba(255,255,255,.5); background: rgba(255,255,255,.12); color: var(--brand-ink);
+}
+.switch-planta select option { color: var(--ink); background: #fff; }
+.topbar .der .btn { min-height: 32px; padding: 4px 12px; }
+.solo-celular { display: none; }
+
+/* Marca de agua: logo tenue al centro de la pantalla, encima del contenido pero sin estorbar.
+   'multiply' vuelve transparente el fondo blanco del JPG. */
+.marca-agua {
+  position: fixed; inset: 0; z-index: 50; pointer-events: none;
+  background: url("../img/logo.jpg") center 58% / min(46vmin, 420px) no-repeat;
+  opacity: .045; mix-blend-mode: multiply;
+}
+.logo-captura { display: block; height: 96px; margin: 8px auto 20px; mix-blend-mode: multiply; }
+
+main { padding: 20px; max-width: 1400px; margin: 0 auto; }
+h1 { font-size: 1.6rem; margin: 0 0 16px; }
+h2 { font-size: 1.2rem; margin: 24px 0 10px; }
+.sub { color: var(--muted); }
+
+.panel { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; }
+.grid { display: grid; gap: 14px; }
+.grid-3 { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 44px; padding: 8px 18px; border-radius: 8px; border: 1px solid var(--line);
+  background: var(--panel); color: var(--ink); font-size: 1rem; text-decoration: none; cursor: pointer;
+}
+.btn-primario { background: var(--brand); color: var(--brand-ink); border-color: var(--brand); }
+.btn-alerta { background: var(--warn-bg); color: var(--warn); border-color: #e7c66d; }
+.btn-grande {
+  min-height: 96px; font-size: 1.8rem; font-weight: 700; width: 100%;
+}
+
+/* ---- Captura (PC compartida) ---- */
+.captura { font-size: 1.25rem; }
+.captura h1 { font-size: 2rem; }
+.teclado { display: grid; grid-template-columns: repeat(3, 96px); gap: 10px; margin: 16px 0; }
+.teclado button { height: 80px; font-size: 2rem; }
+.pin-input {
+  font-size: 2.4rem; letter-spacing: .5em; width: 310px; padding: 10px 14px; text-align: center;
+  border: 2px solid var(--line); border-radius: 8px;
+}
+.hora-cab { display: flex; flex-wrap: wrap; gap: 14px; align-items: stretch; margin-bottom: 16px; }
+.dato { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 10px 16px; min-width: 150px; }
+.dato .k { font-size: .85rem; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
+.dato .v { font-size: 1.9rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.form-hora { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px; }
+.campo { display: flex; flex-direction: column; gap: 4px; margin-bottom: 12px; }
+.campo label { font-size: 1rem; color: var(--muted); }
+.campo input, .campo select, .campo textarea {
+  font-size: 1.4rem; padding: 10px 12px; border: 2px solid var(--line); border-radius: 8px; background: #fff;
+}
+.campo input:focus, .campo select:focus, .campo textarea:focus { outline: none; border-color: var(--brand); }
+.campo-real input { font-size: 2.2rem; font-weight: 700; }
+.dato-fijo { font-size: 1.4rem; font-weight: 700; padding: 10px 0; }
+.dato-fijo .sub { font-size: .9rem; font-weight: 400; }
+.fila-campos { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 10px; }
+.error { color: var(--bad); font-weight: 600; }
+.caja-error { background: var(--bad-bg); color: var(--bad); padding: 12px 16px; border-radius: 8px; margin-bottom: 12px; }
+.caja-aviso { background: var(--warn-bg); color: var(--warn); padding: 12px 16px; border-radius: 8px; margin-bottom: 12px; font-weight: 600; }
+.caja-ok { background: var(--ok-bg); color: var(--ok); padding: 24px; border-radius: var(--radius); font-size: 1.6rem; font-weight: 700; }
+.mensajes { list-style: none; padding: 0; margin: 0 0 12px; }
+
+/* ---- Tablas de hoja y reportes ---- */
+table.tabla { border-collapse: collapse; width: 100%; background: var(--panel); font-variant-numeric: tabular-nums; }
+.tabla th, .tabla td { border: 1px solid var(--line); padding: 6px 8px; text-align: right; }
+.tabla th { background: #e9edf2; font-weight: 600; text-align: center; font-size: .9rem; }
+.tabla td.txt { text-align: left; }
+.tabla td.problema { min-width: 240px; }
+.tabla tr.ok td.real { background: var(--ok-bg); color: var(--ok); font-weight: 700; }
+.tabla tr.bajo td.real { background: var(--bad-bg); color: var(--bad); font-weight: 700; }
+.tabla tr.sin_capturar td { color: #9aa4b1; }
+.tabla tfoot td { font-weight: 700; background: #f0f2f5; }
+.scroll-x { overflow-x: auto; }
+/* Hoja del turno: compacta para que quepa completa en una pantalla de computadora (sin scroll lateral).
+   Los encabezados de paro van verticales, como en la hoja física. */
+.tabla-hoja { font-size: .85rem; }
+.tabla-hoja th, .tabla-hoja td { padding: 4px 5px; }
+.tabla-hoja th { font-size: .8rem; }
+.tabla-hoja th.vertical { padding: 6px 2px; vertical-align: bottom; min-width: 26px; }
+.tabla-hoja th.vertical span { display: inline-block; writing-mode: vertical-rl; transform: rotate(180deg); white-space: nowrap; }
+.tabla-hoja td.problema { min-width: 150px; }
+.tabla-hoja td.capturo { font-size: .8rem; }
+/* Columna de horario fija al deslizar la tabla hacia los lados */
+.tabla .fija { position: sticky; left: 0; z-index: 1; background: var(--panel); box-shadow: 1px 0 0 var(--line); }
+.tabla th.fija { background: #e9edf2; z-index: 2; }
+.tabla tfoot td.fija { background: #f0f2f5; }
+.tabla tr.ok td.fija, .tabla tr.bajo td.fija { background: var(--panel); }
+.desliza { display: none; color: var(--muted); font-size: .85rem; margin: 0 0 6px; }
+.chip { display: inline-block; padding: 2px 10px; border-radius: 999px; font-size: .85rem; font-weight: 600; }
+.chip-abierta { background: var(--empty); color: var(--muted); }
+.chip-planta { background: #e3ecf5; color: var(--brand); }
+.planta-titulo {
+  margin: 22px 0 10px; padding-bottom: 6px; border-bottom: 2px solid var(--brand); color: var(--brand);
+}
+.chip-confirmada_lider { background: var(--warn-bg); color: var(--warn); }
+.chip-confirmada_gerente { background: var(--ok-bg); color: var(--ok); }
+.chip-sin_produccion { background: var(--empty); color: var(--muted); }
+
+.filtros { display: flex; flex-wrap: wrap; gap: 10px; align-items: end; margin-bottom: 16px; }
+.filtros label { display: flex; flex-direction: column; font-size: .85rem; color: var(--muted); gap: 2px; }
+.filtros input, .filtros select { font-size: 1rem; padding: 6px 8px; border: 1px solid var(--line); border-radius: 6px; min-height: 38px; }
+
+/* Barras horizontales (sin librerías) */
+.barras { display: flex; flex-direction: column; gap: 6px; }
+.barra { display: grid; grid-template-columns: 160px 1fr 70px; gap: 10px; align-items: center; }
+.barra .pista { background: var(--empty); border-radius: 4px; height: 20px; position: relative; overflow: hidden; }
+.barra .relleno { background: var(--brand); height: 100%; border-radius: 4px; }
+.barra .relleno.ok { background: var(--ok); }
+.barra .relleno.bajo { background: var(--bad); }
+.barra .objetivo { position: absolute; top: -2px; bottom: -2px; width: 2px; background: var(--ink); }
+.barra .valor { text-align: right; font-variant-numeric: tabular-nums; font-weight: 600; }
+
+/* Tarjetas del tablero */
+.tarjeta h3 { margin: 0 0 6px; font-size: 1.4rem; display: flex; justify-content: space-between; align-items: center; }
+.tarjeta .grande { font-size: 2rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.tarjeta .pista { background: var(--empty); height: 12px; border-radius: 6px; overflow: hidden; margin: 8px 0; }
+.tarjeta .relleno { height: 100%; }
+
+/* Versión y carpeta al pie: para saber cuál copia del sistema está abierta */
+.pie-version {
+  max-width: 1400px; margin: 0 auto; padding: 8px 20px 16px; text-align: right;
+  font-size: .75rem; color: var(--muted); opacity: .8; word-break: break-all;
+}
+
+/* ---- Animaciones ----
+   Cortas (0.12 a 0.3 s) para que la captura no se sienta lenta. Si el equipo tiene activado
+   "reducir movimiento" (Windows: Accesibilidad > Efectos visuales), se apagan todas (ver abajo). */
+:root { --rapido: .12s; --suave: .2s; --curva: cubic-bezier(.2, .7, .3, 1); }
+
+/* Cambio de página: la pantalla anterior se desvanece en la nueva en lugar de parpadear en blanco
+   (Edge y Chrome recientes; los demás navegadores cambian de página como siempre). */
+@view-transition { navigation: auto; }
+::view-transition-old(root) { animation: hxh-salir .15s ease-in both; }
+::view-transition-new(root) { animation: hxh-entrar .22s var(--curva) both; }
+@keyframes hxh-salir { to { opacity: 0; } }
+@keyframes hxh-entrar { from { opacity: 0; transform: translateY(6px); } }
+/* La barra superior se queda quieta mientras cambia el contenido */
+.topbar { view-transition-name: barra; }
+::view-transition-group(barra) { animation: none; }
+
+/* Botones: se levantan un poco al pasar el mouse y se "hunden" al presionar */
+.btn {
+  transition: background-color var(--suave), border-color var(--suave), color var(--suave),
+              box-shadow var(--suave), transform var(--rapido) var(--curva);
+}
+.btn:hover { box-shadow: 0 3px 10px rgba(29, 35, 43, .12); transform: translateY(-1px); border-color: #c3cad4; }
+.btn-primario:hover { background: #245a8b; border-color: #245a8b; box-shadow: 0 4px 12px rgba(31, 78, 121, .3); }
+.btn-alerta:hover { background: #ffecb8; }
+.btn:active { transform: translateY(0) scale(.97); box-shadow: none; transition-duration: .05s; }
+.btn:focus-visible { outline: 3px solid rgba(31, 78, 121, .35); outline-offset: 2px; }
+.teclado .btn:active { background: var(--empty); }
+.teclado .btn-primario:active { background: #183f62; }
+
+/* Menú de arriba */
+.topbar nav a { transition: background-color var(--suave), opacity var(--suave); }
+.topbar .logo { transition: transform var(--suave) var(--curva); }
+.topbar .marca:hover .logo { transform: scale(1.06); }
+
+/* Campos: el borde y un halo suave al escribir */
+.campo input, .campo select, .campo textarea, .pin-input, .filtros input, .filtros select {
+  transition: border-color var(--suave), box-shadow var(--suave);
+}
+.campo input:focus, .campo select:focus, .campo textarea:focus, .pin-input:focus {
+  border-color: var(--brand); box-shadow: 0 0 0 4px rgba(31, 78, 121, .12); outline: none;
+}
+
+/* Tarjetas del tablero y de servicios: se levantan al pasar el mouse */
+.servicio { transition: transform var(--suave) var(--curva), box-shadow var(--suave), border-color var(--suave); }
+.servicio:hover { transform: translateY(-3px); box-shadow: 0 10px 24px rgba(29, 35, 43, .12); }
+.tarjeta { transition: transform var(--suave) var(--curva), box-shadow var(--suave), border-color var(--suave); }
+.tarjeta:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(29, 35, 43, .1); border-color: #c3cad4; }
+
+/* Mensajes, errores y avisos aparecen deslizándose */
+.caja-error, .caja-aviso, .caja-ok { animation: hxh-aviso .25s var(--curva) both; }
+@keyframes hxh-aviso { from { opacity: 0; transform: translateY(-6px); } }
+/* "Guardado" con un pequeño rebote para confirmar */
+.caja-ok { animation: hxh-listo .35s var(--curva) both; }
+@keyframes hxh-listo { 0% { opacity: 0; transform: scale(.94); } 70% { transform: scale(1.02); } 100% { transform: none; } }
+
+/* Barras de los reportes crecen al abrir (el tablero no, porque se refresca cada minuto) */
+.barras .relleno { animation: hxh-barra .5s var(--curva) both; transform-origin: left; }
+@keyframes hxh-barra { from { transform: scaleX(0); } }
+
+/* Filas de la hoja: resaltado suave al pasar el mouse */
+.tabla tbody tr td { transition: background-color var(--rapido); }
+.tabla tbody tr:hover td { background-color: #f3f6fa; }
+.tabla tbody tr.ok:hover td.real { background: #d3eddd; }
+.tabla tbody tr.bajo:hover td.real { background: #f7d6d2; }
+
+/* Sin animaciones si el equipo lo pide */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
+}
+/* Ni al imprimir */
+@media print {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+@media print {
+  .topbar, .subbar, .no-print, .no-imprimir, .marca-agua, .pie-version, .mensajes { display: none !important; }
+  body { background: #fff; }
+  main { padding: 0; max-width: none; }
+  .tabla th, .tabla td { padding: 3px 4px; font-size: 10px; }
+  .hoja-impresa { page-break-after: always; }
+  @page { size: A4 portrait; margin: 10mm; }
+}
+
+@media (max-width: 640px) {
+  main { padding: 12px 16px; }
+  .barra { grid-template-columns: 100px 1fr 60px; }
+
+  /* Menú compacto: renglón 1 logo + Administración; renglón 2 secciones que se deslizan */
+  .topbar { flex-wrap: wrap; gap: 8px 12px; padding: 8px 12px; }
+  .topbar .logo { height: 34px; width: 34px; }
+  .topbar .marca { font-size: 1.05rem; gap: 10px; }
+  .topbar .marca span { padding-left: 10px; }
+  .topbar nav {
+    order: 3; width: 100%; flex-wrap: nowrap; overflow-x: auto; gap: 2px;
+    scrollbar-width: none; -webkit-overflow-scrolling: touch;
+  }
+  .topbar nav::-webkit-scrollbar { display: none; }
+  .switch-planta .switch-etiqueta { display: none; }
+  .solo-escritorio { display: none; }
+  .solo-celular { display: inline; }
+  .topbar .der .btn { padding: 4px 10px; }
+  .switch-planta select { font-size: .9rem; padding: 4px 6px; }
+  .topbar nav a { white-space: nowrap; padding: 6px 10px; font-size: .95rem; background: rgba(255,255,255,.08); }
+
+  /* Formularios (filtros, confirmación): un campo por renglón, a todo lo ancho */
+  .filtros label { width: 100%; }
+  .filtros input, .filtros select { width: 100%; max-width: 100%; }
+
+  /* Hoja: más compacta y con aviso de que se desliza */
+  .tabla th, .tabla td { padding: 4px 6px; font-size: .85rem; }
+  .tabla td.problema { min-width: 180px; }
+  .desliza { display: block; }
+
+  .topbar .servicios { order: 2; width: 100%; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+  .topbar .sesion { display: none; }
+  .subbar { padding: 0 8px; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+  .subbar a { white-space: nowrap; padding: 9px 10px; }
+  .subbar .buscador { display: none; }
+  .captura h1 { font-size: 1.6rem; }
+  .logo-captura { height: 72px; }
+  .marca-agua { background-size: 70vmin; }
+}
+
+/* Abrir en celular */
+.conectar { width: min(520px, 100%); margin: 4vh auto 0; padding: 28px; display: flex; flex-direction: column; gap: 14px; text-align: center; }
+.conectar h1, .conectar p { margin: 0; }
+.conectar-qr { display: flex; justify-content: center; }
+.conectar-qr svg { width: min(260px, 70vw); height: auto; background: #fff; border-radius: 10px; }
+.conectar-links { display: flex; flex-direction: column; gap: 10px; text-align: left; }
+.conectar-links .etiqueta { display: block; font-size: .8rem; color: var(--muted, #6b7280); }
+.conectar-links a { font-weight: 600; word-break: break-all; }
+.conectar-links .link-grande { font-size: 1.35rem; }
+.conectar .nota { font-size: .85rem; color: var(--muted, #6b7280); }
+.pie-version a { color: inherit; }
+.inicio-celular { text-align: center; margin-top: 18px; }
+
+/* Producción: piezas por día */
+.col-dias { display: flex; align-items: flex-end; gap: 6px; height: 240px; padding-top: 1.4rem; overflow-x: auto; }
+.col-d { flex: 1 0 26px; height: 100%; display: flex; flex-direction: column; align-items: center; min-width: 26px; }
+.col-v { font-size: .72rem; font-weight: 600; color: var(--muted); font-variant-numeric: tabular-nums; }
+.col-pista { position: relative; flex: 1; width: 100%; max-width: 42px; display: flex; align-items: flex-end; }
+.col-pista i { display: block; width: 100%; border-radius: 4px 4px 0 0; min-height: 2px; background: var(--brand);
+  animation: hxh-columna .5s var(--curva) both; transform-origin: bottom; }
+.col-pista i.ok { background: var(--ok); }
+.col-pista i.bajo { background: var(--bad); }
+.col-pista b { position: absolute; left: -3px; right: -3px; height: 2px; background: var(--ink); }
+.col-d small { color: var(--muted); font-size: .7rem; margin-top: 4px; white-space: nowrap; }
+@keyframes hxh-columna { from { transform: scaleY(0); } }
+.tabla-prod td.c-ok { color: var(--ok); font-weight: 600; }
+.tabla-prod td.c-bajo { color: var(--bad); }
+.tabla-prod .th-planta { text-align: center; border-bottom: 1px solid var(--line); }
+@media (prefers-reduced-motion: reduce) { .col-pista i { animation: none; } }
+
+/* ---- Barra superior única: igual en todas las secciones ----
+   Título fijo y los mismos botones en el mismo lugar; solo cambia el resaltado de la sección activa.
+   Lo propio de cada servicio (planta, buscador, pestañas) va en la segunda barra (.subbar). */
+.topbar { flex-wrap: nowrap; gap: 20px; }
+/* Mismo tamaño de letra aunque la página sea más grande (Captura usa letra grande) */
+.topbar, .subbar { font-size: 1rem; }
+/* La sección activa se resalta sin cambiar el grosor de la letra, para que los botones no se muevan */
+.topbar .servicios a.activo { font-weight: inherit; text-shadow: 0 0 .6px currentColor, 0 0 .6px currentColor; }
+.topbar .marca, .topbar .servicios { flex-shrink: 0; }
+.topbar .servicios { flex-wrap: nowrap; }
+.topbar .der { min-width: 0; flex-shrink: 1; }
+.topbar .der .btn, .topbar .der form { flex-shrink: 0; }
+.topbar .sesion { min-width: 0; max-width: 190px; }
+.topbar .sesion strong, .topbar .sesion small { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* Segunda barra: mismo color de pestañas en todos los servicios */
+body .subbar a { color: var(--muted); }
+body .subbar a:hover { color: var(--ink); }
+body .subbar a.activo { color: var(--brand); }
+/* Selector de planta (Hora x Hora): a la derecha de la segunda barra */
+.subbar .switch-planta { margin: 0 0 0 auto; display: flex; align-items: center; padding: 6px 0 6px 12px; }
+.subbar .switch-planta .switch-etiqueta { color: var(--muted); font-weight: 600; opacity: 1; }
+.subbar .switch-planta select { border: 1px solid var(--line); background: #fff; color: var(--ink); min-height: 34px; }
+
+/* Pantallas medianas: los botones de sección pasan completos a su propio renglón (igual en todas) */
+@media (max-width: 1240px) and (min-width: 641px) {
+  .topbar { flex-wrap: wrap; row-gap: 8px; }
+  .topbar .servicios { order: 3; width: 100%; overflow-x: auto; scrollbar-width: none; }
+}
+@media (max-width: 640px) {
+  .topbar { flex-wrap: wrap; }
+  .topbar .der { flex-shrink: 0; }
+  /* La planta se queda fija a la derecha mientras las pestañas se deslizan */
+  .subbar .switch-planta {
+    position: sticky; right: 0; padding: 6px 0 6px 10px; background: var(--panel);
+    box-shadow: -10px 0 8px -8px rgba(29, 35, 43, .25);
+  }
+}

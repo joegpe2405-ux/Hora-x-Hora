@@ -1,0 +1,57 @@
+{% extends "desensamble/base.html" %}
+{% block titulo %}Folio {{ folio.numero }}{% endblock %}
+{% block contenido %}
+<div class="encabezado">
+  <div><h1>Folio {{ folio.numero }} <span class="chip etapa-{{ folio.etapa }}">{{ folio.get_etapa_display }}</span></h1>
+    {% if solo_lectura %}<p class="tenue">Solo lectura: aquí puedes ver el folio, pero no cambiarlo.</p>{% endif %}</div>
+  <div class="acciones no-imprimir">
+    {% if solo_lectura %}<a class="btn btn-ghost" href="{% url 'desensamble:auditoria' %}">← Consultar folios</a>{% endif %}
+    <button class="btn" onclick="window.print()">Imprimir</button>
+    {% if puede_corregir %}<a class="btn {% if folio.etapa == 'V2' %}btn-primario{% endif %}" href="{% url 'desensamble:validar' folio.pk %}">{% if folio.etapa == 'V2' %}Validar{% else %}Corregir{% endif %}</a>{% endif %}
+    {% if puede_desensamblar %}<a class="btn btn-primario" href="{% url 'desensamble:desensamblar' folio.pk %}">Capturar desensamble</a>{% endif %}
+  </div>
+</div>
+{% include "folios/_pasos.html" %}
+{% if folio.etapa == 'CAN' %}
+<div class="caja-error"><strong>Folio cancelado</strong> por {{ folio.cancelado_por }} el {{ folio.cancelado_en|date:"d/m/Y H:i" }}. Motivo: {{ folio.motivo_cancelacion }}</div>
+{% endif %}
+
+<div class="caja">{% include "folios/_resumen.html" %}</div>
+
+<div class="caja">
+  <h2>Componentes
+    {% if folio.etapa == 'FIN' %}<small class="tenue">— resultado de Desensamble</small>{% endif %}</h2>
+  {% if folio.etapa == 'FIN' %}
+  <div class="resultado">
+    <div class="res res-scrap"><strong>{{ resultado.scrap }}</strong><small>componentes a scrap</small></div>
+    <div class="res res-rec"><strong>{{ resultado.recuperadas }}</strong><small>componentes recuperados</small></div>
+    <div class="res"><strong>{{ resultado.componentes }}</strong><small>componentes en total</small></div>
+  </div>
+  {% endif %}
+  <table class="tabla-d">
+    <thead><tr><th>Componente</th><th>No. de parte</th>
+      {% if folio.es_raw %}<th>Disposición</th>{% endif %}<th class="num">Cantidad</th>
+      {% if folio.etapa == 'FIN' %}<th class="num">Scrap</th><th class="num">Recuperadas</th>{% endif %}</tr></thead>
+    <tbody>
+    {% for c in folio.componentes.all %}
+      <tr><td>{{ c.nombre }}</td><td class="mono">{{ c.no_parte }}</td>
+        {% if folio.es_raw %}<td>{% if c.disposicion %}<span class="chip chip-{{ c.disposicion|lower }}">{{ c.get_disposicion_display }}</span>{% else %}<span class="tenue">Sin capturar</span>{% endif %}</td>{% endif %}<td class="num">{{ c.cantidad }}</td>
+        {% if folio.etapa == 'FIN' %}<td class="num">{{ c.scrap }}</td><td class="num">{{ c.recuperadas }}</td>{% endif %}</tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  {% if folio.obs_des %}<div class="notas"><p><strong>Desensamble:</strong> {{ folio.obs_des }}</p></div>{% endif %}
+</div>
+
+{% if puede_corregir %}
+<details class="caja no-imprimir">
+  <summary>Cancelar este folio</summary>
+  <form method="post" action="{% url 'desensamble:cancelar' folio.pk %}" class="cancelar">
+    {% csrf_token %}
+    <label>Motivo <input name="motivo" required maxlength="300"></label>
+    <button class="btn btn-peligro">Cancelar folio</button>
+  </form>
+  <p class="tenue">Un folio cancelado ya no avanza ni cuenta en el dashboard. No se puede deshacer.</p>
+</details>
+{% endif %}
+{% endblock %}

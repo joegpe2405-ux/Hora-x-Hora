@@ -1,0 +1,35 @@
+{% extends "desensamble/base.html" %}
+{% block titulo %}Consultar folios{% endblock %}
+{% block contenido %}
+<div class="encabezado">
+  <div><h1>Consultar folios <span class="contador">{{ pagina.paginator.count }}</span></h1>
+    <p class="tenue">Folios activos y pasados, solo para ver. Abre uno para ver sus fallas y piezas. La fecha es la de producción.</p></div>
+</div>
+{% include "folios/_filtros.html" with con_etapa=True con_numero=True %}
+<div class="caja sin-relleno">
+<table class="tabla-d tabla-filas">
+  <thead><tr><th>Folio</th><th>Etapa</th><th>Tipo</th><th>Modelo</th><th>Línea</th><th>Fecha</th><th>Turno</th>
+    <th class="num">Cantidad</th><th>Auditor</th></tr></thead>
+  <tbody>
+  {% for f in pagina %}
+    <tr>
+      <td><a class="folio-num" href="{% url 'desensamble:auditoria_detalle' f.pk %}">{{ f.numero }}</a></td>
+      <td><span class="chip etapa-{{ f.etapa }}">{{ f.get_etapa_display }}</span></td>
+      <td>{{ f.get_tipo_display }}</td><td>{{ f.modelo }}</td><td>{{ f.linea }}</td>
+      <td>{{ f.fecha|date:"d/m/Y" }}</td><td>{{ f.get_turno_display }}</td><td class="num">{{ f.cantidad }}</td>
+      <td>{{ f.creado_por }}</td>
+    </tr>
+  {% empty %}
+    <tr><td colspan="9" class="vacio">No hay folios con esos filtros.</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+</div>
+{% if pagina.paginator.num_pages > 1 %}
+<nav class="paginas">
+  {% if pagina.has_previous %}<a class="btn" href="?{{ consulta }}&p={{ pagina.previous_page_number }}">← Anterior</a>{% endif %}
+  <span>Página {{ pagina.number }} de {{ pagina.paginator.num_pages }}</span>
+  {% if pagina.has_next %}<a class="btn" href="?{{ consulta }}&p={{ pagina.next_page_number }}">Siguiente →</a>{% endif %}
+</nav>
+{% endif %}
+{% endblock %}

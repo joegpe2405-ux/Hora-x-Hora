@@ -1,0 +1,42 @@
+{% extends "desensamble/base.html" %}
+{% load estaticos desensamble_extras %}
+{% block titulo %}{{ titulo }}{% endblock %}
+{% block contenido %}
+<div class="encabezado" data-auto="15">
+  <div>
+    <h1 data-vivo="titulo">{{ titulo }} <span class="contador" data-pendientes="{{ folios|length }}">{{ folios|length }}</span></h1>
+    <p class="tenue">{{ subtitulo }} <span class="en-vivo" id="en-vivo">Se actualiza sola</span></p>
+  </div>
+  {% if buscador %}
+  <form class="buscador buscador-grande" action="{% url 'desensamble:buscar' %}" method="get">
+    <input name="q" inputmode="numeric" placeholder="Número de folio" autofocus autocomplete="off" aria-label="Número de folio">
+    <button class="btn btn-primario">Abrir</button>
+  </form>
+  {% endif %}
+</div>
+<div data-vivo="lista">
+{% if folios %}
+<div class="caja sin-relleno">
+<table class="tabla-d tabla-filas">
+  <thead><tr><th>Folio</th><th>Tipo</th><th>Modelo</th><th>Línea</th><th>Fecha</th><th>Turno</th>
+    <th class="num">Cantidad</th><th>Auditor</th><th>Esperando desde</th><th></th></tr></thead>
+  <tbody>
+  {% for f in folios %}
+    <tr data-folio="{{ f.pk }}">
+      <td><a href="{% url destino f.pk %}" class="folio-num">{{ f.numero }}</a></td>
+      <td>{{ f.get_tipo_display }}</td><td>{{ f.modelo }}</td><td>{{ f.linea }}</td>
+      <td>{{ f.fecha|date:"d/m/Y" }}</td><td>{{ f.get_turno_display }}</td><td class="num">{{ f.cantidad }}</td>
+      <td>{{ f.creado_por }}</td>
+      <td>{% if f.etapa == 'DES' %}{{ f.validado_en|espera }}{% else %}{{ f.creado_en|espera }}{% endif %}</td>
+      <td class="num"><a class="btn btn-primario" href="{% url destino f.pk %}">{{ accion }}</a></td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+</div>
+{% else %}
+<div class="caja vacio"><p>{{ vacio }}</p></div>
+{% endif %}
+</div>
+{% endblock %}
+{% block scripts %}<script src="{% estatico 'desensamble/vivo.js' %}"></script>{% endblock %}

@@ -1,0 +1,29 @@
+<dl class="ficha">
+  <div><dt>Tipo</dt><dd>{{ folio.get_tipo_display }}</dd></div>
+  <div><dt>Línea</dt><dd>{{ folio.linea }}</dd></div>
+  <div><dt>Fecha</dt><dd>{{ folio.fecha|date:"d/m/Y" }}</dd></div>
+  <div><dt>Turno</dt><dd>{{ folio.get_turno_display }}</dd></div>
+  <div><dt>Modelo</dt><dd>{{ folio.modelo }}</dd></div>
+  <div><dt>Cantidad total</dt><dd>{{ folio.cantidad }}</dd></div>
+</dl>
+{% with fallas=folio.fallas.all %}{% if fallas or not folio.es_raw %}{% with pf=folio.plan_fallas %}
+<h2>Plan de retrabajo{% if folio.es_raw %} (fallas){% endif %} <small class="tenue">— {{ pf.scrap }} a scrap · {{ pf.recuperar }} a recuperar</small></h2>
+<table class="tabla-d">
+  <thead><tr><th>Falla</th><th>Operación</th><th>Estatus</th><th class="num">Piezas</th></tr></thead>
+  <tbody>
+  {% for f in fallas %}
+    <tr><td>{{ f.falla }}</td><td>{{ f.operacion|default:"—" }}</td>
+        <td><span class="chip chip-{{ f.estatus|lower }}">{{ f.get_estatus_display }}</span></td><td class="num">{{ f.cantidad }}</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endwith %}{% endif %}{% endwith %}
+{% if folio.es_raw %}
+<h2>Disposición de Calidad <small class="tenue">— {{ plan.scrap }} a scrap · {{ plan.recuperar }} a recuperar (por componente, abajo)</small></h2>
+{% endif %}
+{% if folio.obs_v1 or folio.obs_v2 %}
+<div class="notas">
+  {% if folio.obs_v1 %}<p><strong>Auditor:</strong> {{ folio.obs_v1 }}</p>{% endif %}
+  {% if folio.obs_v2 %}<p><strong>Calidad:</strong> {{ folio.obs_v2 }}</p>{% endif %}
+</div>
+{% endif %}

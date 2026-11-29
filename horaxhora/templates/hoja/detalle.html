@@ -1,0 +1,71 @@
+{% extends "horaxhora/base.html" %}
+{% block titulo %}{{ hoja }} — Hoja{% endblock %}
+{% block contenido %}
+<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
+  <h1 style="margin:0">{{ hoja.linea }} · {{ hoja.fecha|date:"l d/m/Y" }} · Turno {{ hoja.turno }}
+    <span class="chip chip-planta">{{ hoja.linea.planta }}</span>
+    <span class="chip chip-{{ hoja.estado }}">{{ hoja.get_estado_display }}</span></h1>
+  <div class="no-print" style="display:flex;gap:8px;flex-wrap:wrap">
+    <form method="get" onsubmit="return false" style="display:flex;gap:6px">
+      <select class="btn" onchange="location.href=this.value" aria-label="Línea">
+        {% for l in lineas %}<option value="{% url 'hoja:detalle' l.codigo hoja.fecha|date:'Y-m-d' hoja.turno %}" {% if l.pk == hoja.linea_id %}selected{% endif %}>{{ l }}</option>{% endfor %}
+      </select>
+      <input class="btn" type="date" value="{{ hoja.fecha|date:'Y-m-d' }}"
+             onchange="location.href='{% url 'hoja:detalle' hoja.linea.codigo '0000-00-00' hoja.turno %}'.replace('0000-00-00', this.value)">
+    </form>
+    <a class="btn" href="{{ otro_turno }}">Ver Turno {% if hoja.turno == 1 %}2{% else %}1{% endif %}</a>
+    <a class="btn" href="{% url 'hoja:imprimir' hoja.linea.codigo hoja.fecha|date:'Y-m-d' %}" target="_blank">Imprimir</a>
+  </div>
+</div>
+<p class="sub">
+  Modelo: <strong>{{ hoja.modelo|default:"—" }}</strong> ·
+  Supervisor: <strong>{{ hoja.supervisor|default:"—" }}</strong> ·
+  Personas: <strong>{{ hoja.num_personas|default_if_none:"—" }}</strong> ·
+  Centro de trabajo: <strong>{{ hoja.centro_trabajo|default:"—" }}</strong>
+</p>
+
+{% include "hoja/_tabla.html" %}
+
+<h2>Confirmación</h2>
+<div class="panel">
+  <p>
+    Líder de turno: <strong>{{ hoja.confirmada_lider_por|default:"pendiente" }}</strong>{% if hoja.confirmada_lider_en %} · {{ hoja.confirmada_lider_en|date:"d/m/Y H:i" }}{% endif %}<br>
+    Gerente de producción: <strong>{{ hoja.confirmada_gerente_por|default:"pendiente" }}</strong>{% if hoja.confirmada_gerente_en %} · {{ hoja.confirmada_gerente_en|date:"d/m/Y H:i" }}{% endif %}
+  </p>
+  {% if acciones %}
+  <form method="post" action="{% url 'hoja:confirmar' hoja.pk %}" class="filtros no-print" autocomplete="off">
+    {% csrf_token %}
+    <label>Confirma <strong>{{ user }}</strong></label>
+    <label>Tu PIN <input name="pin" type="password" inputmode="numeric" maxlength="128" required></label>
+    <label>Acción
+      <select name="accion">
+        {% for clave, texto in acciones %}<option value="{{ clave }}">{{ texto }}</option>{% endfor %}
+      </select>
+    </label>
+    <button class="btn btn-primario" type="submit">Confirmar</button>
+  </form>
+  {% endif %}
+</div>
+
+<style>.tabla tr.correccion td { background: var(--warn-bg); }</style>
+<h2 id="historial">Historial de cambios</h2>
+{% if historial %}
+<details>
+<summary>Ver las {{ historial|length }} capturas y cambios de esta hoja (en amarillo, las correcciones)</summary>
+<div class="scroll-x">
+<table class="tabla">
+  <thead><tr><th>Fecha y hora</th><th>Usuario</th><th>Hora del bloque</th><th>Dato</th><th>Antes</th><th>Después</th></tr></thead>
+  <tbody>
+  {% for c in historial %}
+    <tr{% if c.correccion %} class="correccion"{% endif %}><td class="txt">{{ c.en|date:"d/m/Y H:i:s" }}</td><td class="txt">{{ c.usuario|default:"—" }}</td>
+      <td class="txt">{{ c.bloque|default:"" }}</td><td class="txt">{{ c.campo }}</td>
+      <td class="txt">{{ c.antes }}</td><td class="txt">{{ c.despues }}</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+</div>
+</details>
+{% else %}
+<p class="sub">Sin cambios registrados.</p>
+{% endif %}
+{% endblock %}

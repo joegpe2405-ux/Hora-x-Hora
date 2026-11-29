@@ -1,0 +1,85 @@
+{% extends "horaxhora/base.html" %}
+{% block titulo %}Auditoría — Hora x Hora{% endblock %}
+{% block contenido %}
+<h1>Auditoría de hojas</h1>
+<p class="sub">Busca cualquier hoja de turno para mostrarla a un cliente: la hoja completa, quién capturó cada hora,
+  quién confirmó y el historial de cambios. Las hojas no se borran{% if primera %}; hay hojas desde el
+  <strong>{{ primera|date:"d/m/Y" }}</strong>{% endif %}.</p>
+
+<form method="get" class="filtros no-print">
+  <label>Desde <input type="date" name="desde" value="{{ desde|date:'Y-m-d' }}"></label>
+  <label>Hasta <input type="date" name="hasta" value="{{ hasta|date:'Y-m-d' }}"></label>
+  <label>Línea
+    <select name="linea">
+      <option value="">Todas</option>
+      {% for l in lineas %}<option value="{{ l.codigo }}" {% if l.codigo == linea %}selected{% endif %}>{{ l }}{% if not l.activa %} (inactiva){% endif %}</option>{% endfor %}
+    </select>
+  </label>
+  <label>Turno
+    <select name="turno">
+      <option value="">Ambos</option>
+      <option value="1" {% if turno == 1 %}selected{% endif %}>Turno 1</option>
+      <option value="2" {% if turno == 2 %}selected{% endif %}>Turno 2</option>
+    </select>
+  </label>
+  <label>Estado
+    <select name="estado">
+      <option value="">Todos</option>
+      {% for k, n in estados %}<option value="{{ k }}" {% if k == estado %}selected{% endif %}>{{ n }}</option>{% endfor %}
+    </select>
+  </label>
+  <label>Hojas
+    <select name="hojas">
+      <option value="">Con capturas o cerradas</option>
+      <option value="todas" {% if vacias %}selected{% endif %}>Todas (también vacías)</option>
+    </select>
+  </label>
+  <button class="btn btn-primario" type="submit">Buscar</button>
+  <button class="btn" type="submit" name="formato" value="xlsx">Exportar a Excel</button>
+</form>
+
+{% if total > limite %}
+<p class="caja-aviso">Se muestran las {{ limite }} más recientes de {{ total }}. Acorta las fechas o usa <strong>Exportar a Excel</strong>.</p>
+{% endif %}
+
+<div class="scroll-x">
+<table class="tabla">
+  <thead><tr>
+    <th>Fecha</th><th>Línea</th><th>Turno</th><th>Modelo</th><th>Real / Meta</th><th>Estado</th>
+    <th>Confirmó líder</th><th>Confirmó gerente</th><th>Correcciones</th><th class="no-print"></th>
+  </tr></thead>
+  <tbody>
+  {% for h in hojas %}
+    <tr>
+      <td class="txt">{{ h.fecha|date:"D d/m/Y" }}</td>
+      <td class="txt">{{ h.linea }} <span class="sub">{{ h.linea.planta }}</span></td>
+      <td>{{ h.turno }}</td>
+      <td class="txt">{{ h.modelo|default:"—" }}</td>
+      <td>{{ h.real_total|default_if_none:0 }} / {{ h.meta_total|default_if_none:0 }}</td>
+      <td class="txt"><span class="chip chip-{{ h.estado }}">{{ h.get_estado_display }}</span></td>
+      <td class="txt">{{ h.confirmada_lider_por|default:"—" }}{% if h.confirmada_lider_en %}<br><span class="sub">{{ h.confirmada_lider_en|date:"d/m/Y H:i" }}</span>{% endif %}</td>
+      <td class="txt">{{ h.confirmada_gerente_por|default:"—" }}{% if h.confirmada_gerente_en %}<br><span class="sub">{{ h.confirmada_gerente_en|date:"d/m/Y H:i" }}</span>{% endif %}</td>
+      <td>{% if h.cambios %}<strong>{{ h.cambios }}</strong>{% else %}0{% endif %}</td>
+      <td class="txt no-print" style="white-space:nowrap">
+        <a class="btn" href="{% url 'hoja:detalle' h.linea.codigo h.fecha|date:'Y-m-d' h.turno %}#historial">Ver</a>
+        <a class="btn" href="{% url 'hoja:imprimir' h.linea.codigo h.fecha|date:'Y-m-d' %}" target="_blank">Imprimir</a>
+      </td>
+    </tr>
+  {% empty %}
+    <tr><td class="txt" colspan="10">No hay hojas con esos filtros.</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+</div>
+
+<section class="panel" style="margin-top:16px">
+  <h2 style="margin-top:0">Dónde se guardan</h2>
+  <p>
+    <strong>En la plataforma:</strong> todas las hojas, sin fecha de caducidad. Las hojas con capturas o cerradas no se pueden borrar.<br>
+    <strong>Archivo de auditoría:</strong> una copia de cada hoja (se abre con el navegador y se imprime), por año y mes, en
+    <code>{{ carpeta_archivo }}</code>. Se pone al día sola cada media hora mientras la plataforma está abierta.<br>
+    <strong>Respaldos de la base:</strong> uno por día (último mes) y uno por mes (2 años) en
+    <code>{{ carpeta_respaldos }}</code> y su subcarpeta <code>mensuales</code>.
+  </p>
+</section>
+{% endblock %}

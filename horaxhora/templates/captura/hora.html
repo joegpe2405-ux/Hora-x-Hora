@@ -1,0 +1,120 @@
+{% extends "horaxhora/base.html" %}
+{% block titulo %}{{ linea }} {{ registro }} — Captura{% endblock %}
+{% block body_class %}captura{% endblock %}
+{% block contenido %}
+<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
+  <h1 style="margin:0">{{ linea }} · {{ hoja.fecha|date:"d/m/Y" }} · Turno {{ hoja.turno }}</h1>
+  <div style="display:flex;gap:8px;flex-wrap:wrap">
+    <form method="get" onsubmit="location.href=this.b.value;return false">
+      <select name="b" class="btn" onchange="this.form.onsubmit()" aria-label="Cambiar de hora">
+        {% for b in bloques %}
+          <option value="{% url 'captura:hora' linea.codigo b.pk %}" {% if b.pk == registro.pk %}selected{% endif %}>
+            {{ b }}{% if b.real is not None %} ✓{% endif %}
+          </option>
+        {% endfor %}
+      </select>
+    </form>
+    <a class="btn" href="{{ url_hoja }}" target="_blank">Ver hoja completa</a>
+    {% if varias_lineas %}<a class="btn" href="{% url 'captura:lineas' %}">Cambiar de línea</a>{% endif %}
+    {% if sesion_de_captura %}<a class="btn" href="{% url 'captura:salir' %}">Salir</a>{% endif %}
+  </div>
+</div>
+<p class="sub">Capturando: <strong>{{ user }}</strong></p>
+
+<div class="hora-cab">
+  <div class="dato"><div class="k">Hora</div><div class="v">{{ registro }}</div></div>
+  <div class="dato"><div class="k">Minutos</div><div class="v">{{ registro.minutos }}</div></div>
+  <div class="dato"><div class="k">Meta de la hora</div><div class="v">{{ registro.meta }}</div></div>
+  <div class="dato"><div class="k">Acumulado anterior / meta acum.</div><div class="v">{{ real_acum }} / {{ meta_acum }}</div></div>
+  <div class="dato"><div class="k">Centro de trabajo</div><div class="v">{{ hoja.linea.centro_trabajo|default:hoja.centro_trabajo|default:"—" }}</div></div>
+</div>
+
+{% if not editable %}
+  <p class="caja-error">Esta hoja ya fue confirmada por el gerente o está marcada sin producción. Solo el administrador puede modificarla.</p>
+{% endif %}
+{% if errores %}<div class="caja-error">{% for k, e in errores.items %}<div>{{ e }}</div>{% endfor %}</div>{% endif %}
+
+<form method="post" autocomplete="off">
+  {% csrf_token %}
+  {% if avisos %}
+    <div class="caja-aviso">
+      {% for a in avisos %}<div>{{ a }}</div>{% endfor %}
+      <div style="margin-top:8px;font-weight:400">Agrega los minutos de paro y el problema, o guarda así si no aplica.</div>
+      <button class="btn btn-alerta" name="confirmar_faltante" value="1" style="margin-top:8px">Guardar de todos modos</button>
+    </div>
+  {% endif %}
+
+  <div class="form-hora">
+    <section class="panel">
+      <div class="campo campo-real">
+        <label for="real">Producción real de esta hora <span class="sub">(piezas buenas)</span></label>
+        <input id="real" name="real" inputmode="numeric" value="{{ valores.real }}" autofocus required {% if not editable %}disabled{% endif %}>
+      </div>
+      <h2>Piezas NG <span class="sub" style="font-weight:400;font-size:1rem">— aparte de las buenas (total = buenas + NG)</span></h2>
+      <div class="fila-campos">
+        {% for t, v in tipos %}
+          <div class="campo"><label for="d{{ t.pk }}">{{ t.nombre }}</label>
+            <input id="d{{ t.pk }}" name="defecto_{{ t.pk }}" inputmode="numeric" value="{{ v }}" placeholder="0" {% if not editable %}disabled{% endif %}></div>
+        {% endfor %}
+      </div>
+      <div class="campo">
+        <label for="modelo">Modelo</label>
+        <select id="modelo" name="modelo" {% if not editable %}disabled{% endif %}>
+          <option value="">— Sin especificar —</option>
+          {% for m in modelos %}<option value="{{ m.pk }}" {% if m.pk == valores.modelo %}selected{% endif %}>{{ m }}</option>{% endfor %}
+        </select>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2 style="margin-top:0">Minutos de paro</h2>
+      <div class="fila-campos">
+        {% for c, v in categorias %}
+          <div class="campo"><label for="p{{ c.pk }}">{{ c.nombre }}</label>
+            <input id="p{{ c.pk }}" name="paro_{{ c.pk }}" inputmode="numeric" value="{{ v }}" placeholder="0" {% if not editable %}disabled{% endif %}></div>
+        {% endfor %}
+      </div>
+      <div class="campo">
+        <label for="problema">Registro de problemas (calidad, averías, espera, cambio de modelo)</label>
+        <textarea id="problema" name="problema" rows="3" {% if not editable %}disabled{% endif %}>{{ valores.problema }}</textarea>
+      </div>
+    </section>
+
+    {% if primera_captura %}
+    <section class="panel">
+      <h2 style="margin-top:0">Datos del turno</h2>
+      <div class="campo"><label for="supervisor">Supervisor / administrador</label>
+        <input id="supervisor" name="supervisor" value="{{ hoja.supervisor }}"></div>
+      <div class="fila-campos">
+        <div class="campo"><label for="num_personas">Número de personas</label>
+          <input id="num_personas" name="num_personas" inputmode="numeric" value="{{ hoja.num_personas|default_if_none:'' }}"></div>
+        {% if hoja.linea.centro_trabajo %}
+        <div class="campo"><label>Centro de trabajo</label>
+          <div class="dato-fijo">{{ hoja.linea.centro_trabajo }} <span class="sub">(fijo de la línea)</span></div></div>
+        {% else %}
+        <div class="campo"><label for="centro_trabajo">Centro de trabajo</label>
+          <input id="centro_trabajo" name="centro_trabajo" value="{{ hoja.centro_trabajo }}"></div>
+        {% endif %}
+      </div>
+    </section>
+    {% endif %}
+  </div>
+
+  {% if editable %}<p><button class="btn btn-primario btn-grande" type="submit">Guardar hora</button></p>{% endif %}
+</form>
+{% endblock %}
+{% block scripts %}
+<script>
+  {% if sesion_de_captura %}
+  // PC compartida: tras unos minutos sin uso (Administración → General: ajustes) cierra la sesión del líder.
+  let t;
+  const reiniciar = () => { clearTimeout(t); t = setTimeout(() => location.href = "{% url 'captura:salir' %}", {{ inactividad_ms }}); };
+  ["keydown", "mousemove", "touchstart", "click"].forEach(e => addEventListener(e, reiniciar));
+  reiniciar();
+  {% endif %}
+  // Enter avanza al siguiente campo en lugar de enviar.
+  document.querySelectorAll("form input").forEach((el, i, todos) => el.addEventListener("keydown", e => {
+    if (e.key === "Enter") { e.preventDefault(); (todos[i + 1] || document.querySelector("button[type=submit]")).focus(); }
+  }));
+</script>
+{% endblock %}

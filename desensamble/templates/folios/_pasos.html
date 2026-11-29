@@ -1,0 +1,16 @@
+<ol class="pasos">
+  {% for p in pasos %}
+  <li class="paso paso-{{ p.estado }}">
+    <span class="paso-n">{% if p.estado == 'hecho' %}✓{% elif p.estado == 'cancelado' %}✕{% else %}{{ p.n }}{% endif %}</span>
+    <div>
+      <strong>{{ p.nombre }}</strong>
+      <small>
+        {% if p.estado == 'hecho' %}{% if p.usuario %}{{ p.usuario }} · {% endif %}{{ p.cuando|date:"d/m H:i" }}
+        {% elif p.estado == 'actual' %}En espera · {{ p.quien }}
+        {% elif p.estado == 'cancelado' %}Cancelado aquí
+        {% else %}{{ p.quien }}{% endif %}
+      </small>
+    </div>
+  </li>
+  {% endfor %}
+</ol>

@@ -1,0 +1,15 @@
+{% extends "horaxhora/base.html" %}
+{% block titulo %}Guardado{% endblock %}
+{% block body_class %}captura{% endblock %}
+{% block head %}{% if sesion_cerrada %}<meta http-equiv="refresh" content="4;url={% url 'reportes:entrar' %}">{% endif %}{% endblock %}
+{% block contenido %}
+<div class="caja-ok">✓ Guardado: {{ linea }} · {{ registro }} · {{ registro.real }} piezas buenas</div>
+{% if sesion_cerrada %}
+<p class="sub">Capturó {{ nombre }}. La sesión se cerró; regresando al inicio…</p>
+<p><a class="btn btn-primario" href="{% url 'reportes:entrar' %}">Ir al inicio</a></p>
+{% else %}
+<p class="sub">Capturó {{ nombre }}.</p>
+<p><a class="btn btn-primario" href="{% url 'captura:linea' linea.codigo %}">Seguir en {{ linea }}</a>
+   <a class="btn" href="{% url 'captura:lineas' %}">Otra línea</a></p>
+{% endif %}
+{% endblock %}

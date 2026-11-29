@@ -1,0 +1,39 @@
+{% extends "horaxhora/base.html" %}
+{% load reportes_tags %}
+{% block titulo %}Paros — Hora x Hora{% endblock %}
+{% block contenido %}
+<h1>Paros y problemas</h1>
+{% include "reportes/_filtros.html" %}
+
+<section class="panel">
+  <h2 style="margin-top:0">Minutos de paro por categoría <span class="sub" style="font-weight:400">— total {{ total_paro }} min</span></h2>
+  <div class="barras">
+    {% for nombre, minutos in pareto %}
+    <div class="barra"><span>{{ nombre }}</span>
+      <div class="pista"><div class="relleno bajo" style="width:{{ minutos|ancho:maximo }}%"></div></div>
+      <span class="valor">{{ minutos }}</span></div>
+    {% empty %}<p class="sub">Sin paros registrados en este periodo.</p>{% endfor %}
+  </div>
+</section>
+
+<h2>Registro de problemas y horas sin justificar</h2>
+{% if total_lista > mostrados %}
+<p class="caja-aviso">Se muestran las {{ mostrados }} más recientes de {{ total_lista }}. Para verlas todas, usa <strong>Exportar a Excel</strong>.</p>
+{% endif %}
+<div class="scroll-x">
+<table class="tabla">
+  <thead><tr><th>Fecha</th><th>Línea</th><th>Turno</th><th>Horario</th><th>Real / Meta</th><th>Problema</th><th>Capturó</th></tr></thead>
+  <tbody>
+    {% for r in lista %}
+    <tr class="{% if r.real < r.meta %}bajo{% else %}ok{% endif %}">
+      <td class="txt"><a href="{% url 'hoja:detalle' r.hoja.linea.codigo r.hoja.fecha|date:'Y-m-d' r.hoja.turno %}">{{ r.hoja.fecha|date:"d/m/Y" }}</a></td>
+      <td class="txt">{{ r.hoja.linea }}</td><td>{{ r.hoja.turno }}</td><td class="txt">{{ r }}</td>
+      <td class="real">{{ r.real }} / {{ r.meta }}</td>
+      <td class="txt">{% if r.problema %}{{ r.problema }}{% else %}<span class="error">Sin justificar</span>{% endif %}</td>
+      <td class="txt">{{ r.capturado_por|default_if_none:"" }}</td>
+    </tr>
+    {% empty %}<tr><td colspan="7" class="txt sub">Sin problemas registrados.</td></tr>{% endfor %}
+  </tbody>
+</table>
+</div>
+{% endblock %}

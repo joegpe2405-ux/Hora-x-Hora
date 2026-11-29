@@ -1,0 +1,63 @@
+{% extends "horaxhora/base.html" %}
+{% load reportes_tags %}
+{% block titulo %}Producción — Hora x Hora{% endblock %}
+{% block contenido %}
+<h1>Piezas por día</h1>
+{% include "reportes/_filtros.html" %}
+
+<div class="hora-cab">
+  <div class="dato"><div class="k">Piezas buenas</div><div class="v">{{ p.real|miles }}</div></div>
+  <div class="dato"><div class="k">Meta</div><div class="v">{{ p.meta|miles }}</div></div>
+  <div class="dato"><div class="k">Cumplimiento</div><div class="v">{{ p.pct|pct }}</div></div>
+  <div class="dato"><div class="k">Promedio por día</div><div class="v">{{ p.promedio|miles }}</div></div>
+  <div class="dato"><div class="k">Días en meta</div><div class="v">{{ p.dias_cumplen }} / {{ p.num_dias }}</div></div>
+  <div class="dato"><div class="k">Mejor día</div><div class="v">{% if p.mejor %}{{ p.mejor.real|miles }}{% else %}—{% endif %}</div>
+    {% if p.mejor %}<div class="sub">{{ p.mejor.fecha|date:"d/m/Y" }}</div>{% endif %}</div>
+  <div class="dato"><div class="k">NG</div><div class="v">{{ p.ng|miles }}</div></div>
+</div>
+
+<section class="panel">
+  <h2 style="margin-top:0">Buenas por día <span class="sub" style="font-weight:400">— verde: llegó a la meta · rojo: debajo · la raya negra es la meta</span></h2>
+  {% if p.dias %}
+  <div class="col-dias">
+    {% for d in p.dias %}
+    <div class="col-d" title="{{ d.fecha|date:'d/m/Y' }}: {{ d.real }} de {{ d.meta }} ({{ d.pct|pct }})">
+      <span class="col-v">{{ d.real }}</span>
+      <div class="col-pista">
+        <i class="{% if d.cumple %}ok{% else %}bajo{% endif %}" style="height:{{ d.alto_real|stringformat:'.1f' }}%"></i>
+        <b style="bottom:{{ d.alto_meta|stringformat:'.1f' }}%"></b>
+      </div>
+      <small>{{ d.fecha|date:"d/m" }}</small>
+    </div>
+    {% endfor %}
+  </div>
+  {% else %}<p class="sub">No hay horas capturadas en este periodo.</p>{% endif %}
+</section>
+
+{% if p.dias %}
+<h2>Por día y línea <span class="sub" style="font-weight:400">— piezas buenas; pasa el cursor para ver la meta</span></h2>
+<div class="scroll-x">
+<table class="tabla tabla-prod">
+  <thead>
+    <tr><th rowspan="2">Día</th>{% for planta, cods in p.lineas %}<th colspan="{{ cods|length }}" class="th-planta">{{ planta }}</th>{% endfor %}
+      <th rowspan="2">Total</th><th rowspan="2">Meta</th><th rowspan="2">Cumpl.</th></tr>
+    <tr>{% for planta, cods in p.lineas %}{% for c in cods %}<th>{{ c }}</th>{% endfor %}{% endfor %}</tr>
+  </thead>
+  <tbody>
+    {% for f in filas %}
+    <tr><td class="txt">{{ f.d.fecha|date:"D d/m" }}</td>
+      {% for grupo in f.celdas %}{% for c in grupo %}
+      <td {% if c %}class="{% if c.meta and c.real >= c.meta %}c-ok{% elif c.meta %}c-bajo{% endif %}" title="{{ c.real }} de {{ c.meta }} ({{ c.pct|pct }})"{% endif %}>{% if c %}{{ c.real }}{% else %}<span class="sub">—</span>{% endif %}</td>
+      {% endfor %}{% endfor %}
+      <td><strong>{{ f.d.real }}</strong></td><td>{{ f.d.meta }}</td>
+      <td class="{% if f.d.cumple %}c-ok{% else %}c-bajo{% endif %}">{{ f.d.pct|pct }}</td></tr>
+    {% endfor %}
+  </tbody>
+  <tfoot><tr><td class="txt">Total</td>
+    {% for grupo in totales %}{% for t in grupo %}<td title="{{ t.real }} de {{ t.meta }}">{{ t.real }}<br><small class="sub">{{ t.pct|pct }}</small></td>{% endfor %}{% endfor %}
+    <td>{{ p.real }}</td><td>{{ p.meta }}</td><td>{{ p.pct|pct }}</td></tr></tfoot>
+</table>
+</div>
+{% endif %}
+<p class="sub">Piezas buenas = producción real capturada. La meta es la de las horas capturadas (no cuenta horas sin capturar ni turnos sin producción).</p>
+{% endblock %}

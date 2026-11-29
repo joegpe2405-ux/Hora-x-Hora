@@ -1,0 +1,34 @@
+{% extends "desensamble/base.html" %}
+{% load estaticos desensamble_extras %}
+{% block titulo %}Tablero{% endblock %}
+{% block contenido %}
+<div class="encabezado" data-auto="15">
+  <div><h1>Tablero</h1><p class="tenue">En qué etapa está cada folio. Validación 1 ocurre cuando el auditor crea el folio.
+    <span class="en-vivo" id="en-vivo">Se actualiza sola</span></p></div>
+  <div class="mini-kpis" data-vivo="kpis">
+    <div><strong>{{ creados_hoy }}</strong><small>creados hoy</small></div>
+    <div class="{% if atrasados %}alerta{% endif %}"><strong>{{ atrasados }}</strong><small>con más de 24 h en espera</small></div>
+  </div>
+</div>
+<div class="tablero" data-vivo="tablero">
+  {% for col in columnas %}
+  <section class="columna columna-{{ col.etapa }}">
+    <header><h2>{{ col.titulo }} <span class="contador">{{ col.folios|length }}</span></h2><small>{{ col.nota }}</small></header>
+    {% for f in col.folios %}
+    <a class="ficha-folio" href="{% url 'desensamble:detalle' f.pk %}" data-folio="{{ f.pk }}-{{ f.etapa }}">
+      <div class="ficha-cab"><span class="folio-num">{{ f.numero }}</span><span>{{ f.cantidad }} pzas</span></div>
+      <div><strong>{{ f.modelo }}</strong> · {{ f.linea }} · {{ f.get_turno_display }}</div>
+      <div class="mini-pasos">{% for p in f.pasos %}<i class="mp-{{ p.estado }}" title="{{ p.nombre }}"></i>{% endfor %}</div>
+      <small class="tenue">
+        {% if f.etapa == 'V2' %}Creado por {{ f.creado_por }} · hace {{ f.creado_en|espera }}
+        {% elif f.etapa == 'DES' %}Validado por {{ f.validado_por }} · hace {{ f.validado_en|espera }}
+        {% else %}Cerrado por {{ f.cerrado_por }} · {{ f.cerrado_en|date:"d/m H:i" }}{% endif %}
+      </small>
+    </a>
+    {% empty %}<p class="tenue columna-vacia">Sin folios</p>
+    {% endfor %}
+  </section>
+  {% endfor %}
+</div>
+{% endblock %}
+{% block scripts %}<script src="{% estatico 'desensamble/vivo.js' %}"></script>{% endblock %}

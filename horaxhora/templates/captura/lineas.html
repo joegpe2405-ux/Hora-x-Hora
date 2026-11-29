@@ -1,0 +1,19 @@
+{% extends "horaxhora/base.html" %}{% load estaticos %}
+{% block titulo %}Captura — Hora x Hora{% endblock %}
+{% block body_class %}captura{% endblock %}
+{% block contenido %}
+<img class="logo-captura" src="{% estatico 'img/logo.jpg' %}" alt="Logo de la empresa">
+<h1>¿Qué línea vas a capturar?</h1>
+<p class="sub">Capturando: <strong>{{ user }}</strong> · <a href="{% url 'captura:salir' %}">No soy yo / Salir</a></p>
+{% regroup lineas by planta as grupos %}
+{% for g in grupos %}
+  {% if not planta_actual %}<h2 class="planta-titulo">{{ g.grouper }}</h2>{% endif %}
+  <div class="grid grid-3">
+    {% for linea in g.list %}
+      <a class="btn btn-primario btn-grande" href="{% url 'captura:linea' linea.codigo %}">{{ linea.codigo }}</a>
+    {% endfor %}
+  </div>
+{% empty %}
+  <p class="caja-aviso">No tienes líneas asignadas. El administrador las agrega en Administración → Usuarios → tus líneas.</p>
+{% endfor %}
+{% endblock %}

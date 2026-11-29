@@ -1,0 +1,46 @@
+{% load estaticos %}<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block titulo %}{{ plataforma_nombre }}{% endblock %}</title>
+  <link rel="icon" href="{% estatico 'img/logo.jpg' %}">
+  <link rel="stylesheet" href="{% estatico 'css/app.css' %}">
+  {% block estilos %}{% endblock %}
+  {% block head %}{% endblock %}
+</head>
+<body class="{% block body_class %}{% endblock %} {% if modulo_actual %}mod-{{ modulo_actual.clave }}{% endif %}">
+  <div class="marca-agua" aria-hidden="true"></div>
+  {% comment %}Barra superior: la MISMA en todas las secciones (título fijo, mismos botones en el mismo
+  lugar); solo cambia el resaltado de la sección activa. Lo propio de cada servicio (planta, buscador,
+  pestañas) va en la segunda barra, el bloque "subbarra".{% endcomment %}
+  <header class="topbar">
+    <a class="marca" href="{% url 'inicio' %}" title="Inicio de la plataforma">
+      <img class="logo" src="{% estatico 'img/logo.jpg' %}" alt="Logo de la empresa">
+      <span>{{ plataforma_nombre }}</span>
+    </a>
+    {% if modulos_menu|length > 1 or modulo_actual %}
+    <nav class="servicios" aria-label="Servicios">
+      <a href="{% url 'inicio' %}" class="{% if not modulo_actual %}activo{% endif %}">Inicio</a>
+      {% for m in modulos_menu %}<a href="{{ m.href }}" class="{% if m == modulo_actual %}activo{% endif %}"><span class="icono-servicio" aria-hidden="true">{{ m.icono }}</span> {{ m.nombre }}</a>{% endfor %}
+    </nav>
+    {% endif %}
+    <span class="der">
+      {% if user.is_authenticated %}
+        <span class="sesion" title="{{ user }}"><strong>{{ user }}</strong>{% block rol_actual %}{% endblock %}</span>
+        {% if user.es_admin %}<a class="btn" href="{% url 'admin:index' %}" title="Administración"><span class="solo-escritorio">Administración</span><span class="solo-celular">Admin</span></a>{% endif %}
+        <form method="post" action="{% url 'salir' %}">{% csrf_token %}<button class="btn btn-claro">Salir</button></form>
+      {% else %}
+        <a class="btn" href="{% url 'entrar' %}?next={{ request.get_full_path|urlencode }}">Entrar</a>
+      {% endif %}
+    </span>
+  </header>
+  {% block subbarra %}{% endblock %}
+  <main class="{% block clase_main %}{% endblock %}">
+    {% if messages %}<ul class="mensajes">{% for m in messages %}<li class="{% if m.level_tag == 'error' %}caja-error{% elif m.level_tag == 'success' %}caja-ok-chica{% else %}caja-aviso{% endif %}">{{ m }}</li>{% endfor %}</ul>{% endif %}
+    {% block contenido %}{% endblock %}
+  </main>
+  <footer class="pie-version"><a href="{% url 'conectar' %}">📱 Abrir en celular</a> · Versión {{ plat_version }} · {{ plat_carpeta }}</footer>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

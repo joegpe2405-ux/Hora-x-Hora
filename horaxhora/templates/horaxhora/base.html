@@ -1,0 +1,28 @@
+{% extends "base.html" %}{% load hxh_permisos %}
+{% block titulo %}Hora x Hora{% endblock %}
+{% block rol_actual %}{% hxh_menu as menu %}{% if menu.rol %}<small>{{ menu.rol }}</small>{% endif %}{% endblock %}
+{% block subbarra %}{% hxh_menu as menu %}
+{% if menu.pestanas or menu.ve_plantas %}
+{% with v=request.resolver_match.view_name ns=request.resolver_match.namespace %}
+<nav class="subbar" aria-label="Hora x Hora">
+  {% for url, texto in menu.pestanas %}
+  <a href="{% url url %}" class="{% if v == url or url == 'captura:lineas' and ns == 'captura' %}activo{% endif %}">{{ texto }}</a>
+  {% endfor %}
+  {% if menu.ve_plantas %}
+  {# El selector de planta va aquí (a la derecha) y no en la barra de arriba, para no recorrer los botones #}
+  <form class="switch-planta" method="get" action="{% url 'cambiar_planta' %}">
+    <input type="hidden" name="next" value="{{ request.get_full_path }}">
+    <label>
+      <span class="switch-etiqueta">Planta</span>
+      <select name="p" onchange="this.form.submit()" aria-label="Planta">
+        <option value="todas"{% if not planta_actual %} selected{% endif %}>Todas</option>
+        {% for p in plantas %}<option value="{{ p.codigo }}"{% if p == planta_actual %} selected{% endif %}>{{ p.nombre }}</option>{% endfor %}
+      </select>
+    </label>
+    <noscript><button class="btn" type="submit">Ir</button></noscript>
+  </form>
+  {% endif %}
+</nav>
+{% endwith %}
+{% endif %}
+{% endblock %}

@@ -1,0 +1,30 @@
+{% extends "base.html" %}{% load estaticos %}
+{% block contenido %}
+<div class="inicio-cab">
+  <img class="logo-inicio" src="{% estatico 'img/logo.jpg' %}" alt="Logo de la empresa">
+  <h1>{{ plataforma_nombre }}</h1>
+  <p class="sub">{% if user.is_authenticated %}Hola, {{ user.first_name|default:user.username }}. Elige un servicio.{% else %}Elige un servicio. Para los que piden usuario, entra con tu usuario y PIN.{% endif %}</p>
+</div>
+<div class="servicios-grid">
+  {% for t in tarjetas %}
+  <a class="panel servicio" href="{{ t.m.href }}">
+    <span class="servicio-icono" aria-hidden="true">{{ t.m.icono }}</span>
+    <h2>{{ t.m.nombre }}</h2>
+    <p>{{ t.m.descripcion }}</p>
+    <div class="pie">
+      {% if t.rol %}<span class="chip chip-planta">{{ t.rol }}</span>{% elif t.m.publico %}<span class="chip chip-abierta">Abierto a la planta</span>{% else %}<span></span>{% endif %}
+      <span class="btn btn-primario">Abrir</span>
+    </div>
+  </a>
+  {% endfor %}
+  {% for m in ocultos %}
+  <a class="panel servicio servicio-bloqueado" href="{% url 'entrar' %}?next={{ m.href|urlencode }}">
+    <span class="servicio-icono" aria-hidden="true">{{ m.icono }}</span>
+    <h2>{{ m.nombre }}</h2>
+    <p>{{ m.descripcion }}</p>
+    <div class="pie"><span class="chip chip-abierta">Con usuario y PIN</span><span class="btn">Entrar</span></div>
+  </a>
+  {% endfor %}
+</div>
+<p class="inicio-celular"><a class="btn" href="{% url 'conectar' %}">📱 Abrir en celular (código QR)</a></p>
+{% endblock %}

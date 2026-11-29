@@ -1,0 +1,8 @@
+{% load reportes_tags %}<div class="barras">
+  {% for g, i in grupos %}
+  <div class="barra"><span>{{ g }}</span>
+    <div class="pista"><div class="relleno {% if i.eficiencia >= objetivo %}ok{% else %}bajo{% endif %}" style="width:{{ i.eficiencia|ancho }}%"></div>
+      <div class="objetivo" style="left:{{ objetivo|ancho }}%"></div></div>
+    <span class="valor">{{ i.eficiencia|pct }}</span></div>
+  {% empty %}<p class="sub">Sin datos.</p>{% endfor %}
+</div>

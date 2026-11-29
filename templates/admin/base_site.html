@@ -1,0 +1,30 @@
+{% extends "admin/base.html" %}{% load estaticos %}
+
+{% block title %}{% if subtitle %}{{ subtitle }} | {% endif %}{{ title }} | {{ site_title|default:_('Django site admin') }}{% endblock %}
+
+{% block extrahead %}{{ block.super }}
+<link rel="icon" href="{% estatico 'img/logo.jpg' %}">
+<style>
+  #site-name a { display: inline-flex; align-items: center; gap: 12px; }
+  #site-name .logo-admin {
+    height: 36px; width: 36px; object-fit: contain; background: #fff; border-radius: 6px; padding: 2px;
+  }
+  /* Marca de agua del logo en el panel */
+  body::after {
+    content: ""; position: fixed; inset: 0; z-index: 50; pointer-events: none;
+    background: url("{% estatico 'img/logo.jpg' %}") center 58% / min(42vmin, 380px) no-repeat;
+    opacity: .04; mix-blend-mode: multiply;
+  }
+  @media (prefers-color-scheme: dark) { body::after { display: none; } }
+  html[data-theme="dark"] body::after { display: none; }
+</style>
+{% endblock %}
+
+{% block branding %}
+<div id="site-name"><a href="{% url 'admin:index' %}"><img class="logo-admin" src="{% estatico 'img/logo.jpg' %}" alt="Logo de la empresa">{{ site_header|default:_('Django administration') }}</a></div>
+{% if user.is_anonymous %}
+  {% include "admin/color_theme_toggle.html" %}
+{% endif %}
+{% endblock %}
+
+{% block nav-global %}{% endblock %}

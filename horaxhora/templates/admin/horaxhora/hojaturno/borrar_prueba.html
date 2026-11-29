@@ -1,0 +1,30 @@
+{% extends "admin/base_site.html" %}
+{% block breadcrumbs %}<div class="breadcrumbs"><a href="{% url 'admin:index' %}">Inicio</a> › <a href="{% url 'admin:horaxhora_hojaturno_changelist' %}">Hojas de turno</a> › Borrar hojas de prueba</div>{% endblock %}
+{% block content %}
+<h1>¿Borrar estas {{ hojas|length }} hojas de prueba?</h1>
+<p>Se borran para siempre, con sus horas capturadas, defectos, paros, historial de cambios y su copia en el archivo de
+  auditoría. Úsalo solo para hojas que se hicieron <strong>de prueba</strong>; las hojas reales se conservan para auditorías.</p>
+{% if confirmadas %}
+<p class="errornote">Ojo: {{ confirmadas|length }} de estas hojas ya están confirmadas por el gerente. Revisa que de verdad sean de prueba.</p>
+{% endif %}
+<table>
+  <thead><tr><th>Fecha</th><th>Línea</th><th>Turno</th><th>Modelo</th><th>Estado</th><th>Horas capturadas</th><th>Piezas</th></tr></thead>
+  <tbody>
+  {% for h in hojas %}
+    <tr><td>{{ h.fecha|date:"d/m/Y" }}</td><td>{{ h.linea }}</td><td>{{ h.turno }}</td><td>{{ h.modelo|default:"—" }}</td>
+      <td>{{ h.get_estado_display }}</td><td>{{ h.horas }}</td><td>{{ h.real_total|default_if_none:0 }}</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+<form method="post" style="margin-top:16px">{% csrf_token %}
+  {% for h in hojas %}<input type="hidden" name="{{ action_checkbox_name }}" value="{{ h.pk }}">{% endfor %}
+  <input type="hidden" name="action" value="borrar_de_prueba">
+  <input type="hidden" name="confirmar" value="si">
+  {% if falta_motivo %}<p class="errornote">Escribe el motivo.</p>{% endif %}
+  <p><label for="motivo"><strong>Motivo</strong> (queda registrado):</label><br>
+    <input type="text" name="motivo" id="motivo" value="{{ motivo }}" size="60" required
+           placeholder="Ej. pruebas de captura antes del arranque"></p>
+  <input type="submit" value="Sí, borrar estas hojas de prueba">
+  <a href="{% url 'admin:horaxhora_hojaturno_changelist' %}" class="button cancel-link">No, regresar</a>
+</form>
+{% endblock %}

@@ -1,0 +1,21 @@
+{% extends "admin/change_form.html" %}
+{% block extrastyle %}{{ block.super }}
+<style>
+  /* El botón se ve igual que «Historia» */
+  .object-tools .boton-respaldar { display: block; float: left; padding: 3px 12px; border: 0; cursor: pointer;
+    background: var(--object-tools-bg); color: var(--object-tools-fg); font: inherit; font-size: 0.6875rem;
+    font-weight: 400; text-transform: uppercase; letter-spacing: 0.5px; border-radius: 15px; }
+  .object-tools .boton-respaldar:hover { background-color: var(--object-tools-hover-bg); }
+</style>
+{% endblock %}
+{% block object-tools-items %}
+  <li>
+    <form method="post" action="{% url 'admin:nucleo_ajustes_respaldar' %}">
+      {% csrf_token %}
+      <button type="submit" class="boton-respaldar"
+              title="Saca un respaldo revisado de este momento y sube a la carpeta de la red todo lo que allá falte">
+        Respaldar y subir a la red ahora</button>
+    </form>
+  </li>
+  {{ block.super }}
+{% endblock %}

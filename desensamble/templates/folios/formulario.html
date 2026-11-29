@@ -1,0 +1,96 @@
+{% extends "desensamble/base.html" %}
+{% load estaticos %}
+{% block titulo %}{{ titulo }}{% endblock %}
+{% block contenido %}
+<div class="encabezado">
+  <div><h1>{{ titulo }}</h1><p class="tenue">{{ subtitulo }}</p></div>
+  {% if folio %}<a class="btn" href="{% url 'desensamble:detalle' folio.pk %}">Ver folio</a>{% endif %}
+</div>
+{% if folio %}{% include "folios/_pasos.html" %}{% endif %}
+{% if folio.obs_v1 %}<div class="notas"><p><strong>Observaciones del auditor ({{ folio.creado_por }}):</strong> {{ folio.obs_v1 }}</p></div>{% endif %}
+
+{% if errores %}
+<div class="caja-error"><strong>Revisa lo siguiente:</strong>
+  <ul>{% for e in errores %}<li>{{ e }}</li>{% endfor %}</ul></div>
+{% endif %}
+
+<form method="post" id="hoja" class="caja" autocomplete="off">
+  {% csrf_token %}
+  <div class="campos">
+    <label>Tipo de hoja
+      <select name="tipo" id="tipo" required>
+        {% for v, t in tipos %}<option value="{{ v }}">{{ t }}</option>{% endfor %}
+      </select></label>
+    <label>Línea
+      <select name="linea" id="linea" required><option value="">—</option>
+        {% for l in lineas %}<option value="{{ l.pk }}">{{ l }}</option>{% endfor %}
+      </select></label>
+    <label>Fecha de producción
+      <input type="date" name="fecha" id="fecha" required></label>
+    <label>Turno
+      <select name="turno" id="turno" required><option value="">—</option>
+        {% for v, t in turnos %}<option value="{{ v }}">{{ t }}</option>{% endfor %}
+      </select></label>
+    <label>Modelo
+      <select name="modelo" id="modelo" required><option value="">—</option>
+        {% for m in modelos %}<option value="{{ m.pk }}">{{ m }}</option>{% endfor %}
+      </select></label>
+    <div class="total"><span>Cantidad total</span><output id="total">0</output></div>
+  </div>
+
+  <section id="bloque-fallas">
+    <h2>Plan de retrabajo (fallas) <small class="tenue" id="resumen-plan"></small></h2>
+    <table class="tabla-d tabla-captura tabla-tarjetas" id="tabla-fallas">
+      <thead><tr><th>Falla</th><th>Operación</th><th>Veredicto</th><th class="num">Piezas</th><th></th></tr></thead>
+      <tbody id="fallas"></tbody>
+    </table>
+    <button type="button" class="btn" id="agregar-falla">+ Agregar falla</button>
+  </section>
+  <div id="notas-operacion" class="nota-operacion" hidden></div>
+
+  <section>
+    <h2>Componentes <small class="tenue" id="nota-comp"></small></h2>
+    <p class="tenue" id="sin-modelo">Elige un modelo para ver sus componentes.</p>
+    <table class="tabla-d tabla-captura tabla-tarjetas" id="tabla-comp" hidden>
+      <thead><tr><th>Componente</th><th>No. de parte</th><th class="col-disp">Disposición</th>
+        <th class="num">Cantidad</th></tr></thead>
+      <tbody id="comps"></tbody>
+    </table>
+  </section>
+
+  <label>Observaciones (opcional)
+    <textarea name="obs" id="obs" rows="2"></textarea></label>
+
+  <div class="acciones">
+    {% if folio %}
+      {% if folio.etapa == 'V2' %}
+        <button class="btn" name="accion" value="guardar">Guardar sin enviar</button>
+        <button class="btn btn-primario btn-xl" name="accion" value="enviar">Validar y enviar a Desensamble</button>
+      {% else %}
+        <button class="btn btn-primario btn-xl" name="accion" value="guardar">Guardar corrección</button>
+      {% endif %}
+    {% else %}
+      <button class="btn btn-primario btn-xl">Generar folio</button>
+    {% endif %}
+  </div>
+</form>
+
+{% if recientes %}
+<section class="caja">
+  <h2>Tus últimos folios</h2>
+  <table class="tabla-d">
+    <thead><tr><th>Folio</th><th>Modelo</th><th>Línea</th><th class="num">Cantidad</th><th>Creado</th><th>Etapa</th></tr></thead>
+    <tbody>{% for f in recientes %}
+      <tr><td><a href="{% url 'desensamble:creado' f.pk %}"><strong>{{ f.numero }}</strong></a></td><td>{{ f.modelo }}</td>
+          <td>{{ f.linea }}</td><td class="num">{{ f.cantidad }}</td><td>{{ f.creado_en|date:"d/m H:i" }}</td>
+          <td><span class="chip etapa-{{ f.etapa }}">{{ f.get_etapa_display }}</span></td></tr>
+    {% endfor %}</tbody>
+  </table>
+</section>
+{% endif %}
+{% endblock %}
+{% block scripts %}
+{{ estado|json_script:"estado" }}
+{{ datos_js|json_script:"datos" }}
+<script src="{% estatico 'desensamble/formulario.js' %}"></script>
+{% endblock %}

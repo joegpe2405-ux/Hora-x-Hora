@@ -1,0 +1,46 @@
+<p class="desliza no-print">Desliza la tabla hacia los lados para ver defectos y paros →</p>
+<div class="scroll-x">
+<table class="tabla tabla-hoja">
+  <thead>
+    <tr>
+      <th rowspan="2" class="fija">Horario</th><th rowspan="2">Min</th>
+      <th colspan="2">Planeado</th><th colspan="2">Real</th>
+      {% for t in tipos %}<th colspan="2">{{ t }}</th>{% endfor %}
+      <th rowspan="2">Registro de problemas</th>
+      <th colspan="{{ categorias|length }}">Tiempo de paro (min)</th>
+      <th rowspan="2">Capturó</th>
+    </tr>
+    <tr>
+      <th>Hora</th><th>Acum.</th><th>Hora</th><th>Acum.</th>
+      {% for t in tipos %}<th>Hora</th><th>Acum.</th>{% endfor %}
+      {% for c in categorias %}<th class="vertical"><span>{{ c }}</span></th>{% endfor %}
+    </tr>
+  </thead>
+  <tbody>
+    {% for f in filas %}
+    <tr class="{{ f.estado }}">
+      <td class="txt fija">{{ f.registro.hora_inicio|time:"G:i" }}–{{ f.registro.hora_fin|time:"G:i" }}</td>
+      <td>{{ f.registro.minutos }}</td>
+      <td>{{ f.meta }}</td><td>{{ f.meta_acum }}</td>
+      <td class="real">{{ f.real|default_if_none:"" }}</td><td>{% if f.real is not None %}{{ f.real_acum }}{% endif %}</td>
+      {% for v, acum in f.defectos_lista %}<td>{% if f.real is not None %}{{ v }}{% endif %}</td><td>{% if f.real is not None %}{{ acum }}{% endif %}</td>{% endfor %}
+      <td class="txt problema">{{ f.registro.problema }}</td>
+      {% for m in f.paros_lista %}<td>{% if m %}{{ m }}{% endif %}</td>{% endfor %}
+      <td class="txt capturo">{{ f.registro.capturado_por|default_if_none:"" }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+  {% if ultima %}
+  <tfoot>
+    <tr>
+      <td class="txt fija" colspan="2">Total</td>
+      <td colspan="2">{{ ultima.meta_acum }}</td><td colspan="2">{{ ultima.real_acum }}</td>
+      {% for v, acum in ultima.defectos_lista %}<td colspan="2">{{ acum }}</td>{% endfor %}
+      <td></td>
+      {% for m in total_paros %}<td>{{ m }}</td>{% endfor %}
+      <td></td>
+    </tr>
+  </tfoot>
+  {% endif %}
+</table>
+</div>

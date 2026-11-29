@@ -1,0 +1,24 @@
+{% extends "admin/base_site.html" %}
+{% block breadcrumbs %}
+<div class="breadcrumbs">
+  <a href="{% url 'admin:index' %}">Inicio</a> ›
+  <a href="{% url 'admin:avisos_robotdingtalk_changelist' %}">Robots de DingTalk</a> ›
+  <a href="{% url 'admin:avisos_robotdingtalk_change' robot.pk %}">{{ robot }}</a> › Vista previa
+</div>
+{% endblock %}
+{% block content %}
+<p>Esto es lo que se mandaría ahora mismo (la última hora completa). No se envía nada desde esta página.
+   En DingTalk se ve con formato: los <code>**</code> son negritas y los <code>-</code> son viñetas.</p>
+{% for r in reportes %}
+  <h2>{{ r.titulo }}</h2>
+  <pre style="white-space: pre-wrap; background: var(--darkened-bg); padding: 12px; border-radius: 6px; max-width: 60em;">{{ r.texto }}</pre>
+  {% if r.png_b64 %}
+    <p><img src="data:image/png;base64,{{ r.png_b64 }}" alt="Gráfica de {{ r.titulo }}" style="max-width: 100%; width: 540px; border: 1px solid var(--hairline-color);"></p>
+  {% elif grafica_pedida %}
+    <p>Sin gráfica: no hay folios en el día todavía{% if not pillow %} o falta instalar Pillow (se instala al abrir «2 ABRIR PLATAFORMA»){% endif %}.</p>
+  {% endif %}
+{% empty %}
+  <p>Este robot no tiene ningún reporte marcado.</p>
+{% endfor %}
+<p><a href="{% url 'admin:avisos_robotdingtalk_change' robot.pk %}">← Regresar</a></p>
+{% endblock %}

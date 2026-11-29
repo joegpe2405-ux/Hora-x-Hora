@@ -1,0 +1,17 @@
+{% extends "desensamble/base.html" %}
+{% block titulo %}Folio {{ folio.numero }}{% endblock %}
+{% block clase_main %}centro{% endblock %}
+{% block contenido %}
+<div class="caja folio-listo">
+  <p class="tenue">Folio generado. Escríbelo en la etiqueta de las piezas:</p>
+  <div class="folio-grande">{{ folio.numero }}</div>
+  <p>{{ folio.get_tipo_display }} · <strong>{{ folio.modelo }}</strong> · {{ folio.linea }} · {{ folio.fecha|date:"d/m/Y" }}
+     · Turno {{ folio.get_turno_display }} · <strong>{{ folio.cantidad }}</strong> piezas</p>
+  <p><span class="chip etapa-{{ folio.etapa }}">{{ folio.get_etapa_display }}</span>
+     <span class="tenue">{% if folio.etapa == 'V2' %}Ahora lo revisa el Ingeniero de Calidad.{% endif %}</span></p>
+  <div class="acciones acciones-centro no-imprimir">
+    <button class="btn" onclick="window.print()">Imprimir etiqueta</button>
+    <a class="btn btn-primario btn-xl" href="{% url 'desensamble:nuevo' %}" autofocus>Nuevo folio</a>
+  </div>
+</div>
+{% endblock %}
