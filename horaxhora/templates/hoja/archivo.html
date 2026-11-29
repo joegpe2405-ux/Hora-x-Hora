@@ -4,33 +4,33 @@
 <meta charset="utf-8">
 <title>{{ hoja.linea }} {{ hoja.fecha|date:"d/m/Y" }} Turno {{ hoja.turno }} — Hora x Hora</title>
 <style>
-  body { margin: 0; padding: 16px 20px; color: #1d232b; background: #fff;
+  body { margin: 0; padding: 16px 20px; color: #0f172a; background: #fff;
          font-family: "Segoe UI", system-ui, -apple-system, sans-serif; font-size: 14px; }
   .cab { display: grid; grid-template-columns: auto 1fr auto; gap: 16px; align-items: center;
-         padding-bottom: 8px; margin-bottom: 8px; border-bottom: 2px solid #1f4e79; }
-  .cab h1 { margin: 0; font-size: 1.3rem; color: #1f4e79; }
+         padding-bottom: 8px; margin-bottom: 8px; border-bottom: 2px solid #4338ca; }
+  .cab h1 { margin: 0; font-size: 1.3rem; color: #4338ca; }
   .logo { height: 64px; width: 64px; object-fit: contain; }
-  .sub { color: #5f6b7a; font-size: .9rem; }
-  h2 { font-size: 1.05rem; color: #1f4e79; margin: 18px 0 6px; border-bottom: 1px solid #d9dee5; padding-bottom: 3px; }
+  .sub { color: #64748b; font-size: .9rem; }
+  h2 { font-size: 1.05rem; color: #4338ca; margin: 18px 0 6px; border-bottom: 1px solid #e2e8f0; padding-bottom: 3px; }
   .estado { display: inline-block; padding: 2px 10px; border-radius: 999px; font-weight: 600; font-size: .85rem;
-            background: #eef0f3; color: #5f6b7a; }
-  .estado.confirmada_gerente { background: #e3f4ea; color: #1e7b45; }
-  .estado.confirmada_lider { background: #fff3d6; color: #8a5a00; }
+            background: #f1f5f9; color: #64748b; }
+  .estado.confirmada_gerente { background: #dcfce7; color: #15803d; }
+  .estado.confirmada_lider { background: #fef3c7; color: #a16207; }
   table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; font-size: 12px; }
-  th, td { border: 1px solid #d9dee5; padding: 3px 5px; text-align: right; }
-  th { background: #e9edf2; font-weight: 600; text-align: center; }
+  th, td { border: 1px solid #e2e8f0; padding: 3px 5px; text-align: right; }
+  th { background: #f1f5f9; font-weight: 600; text-align: center; }
   td.txt { text-align: left; }
   th.vertical { padding: 6px 2px; vertical-align: bottom; min-width: 22px; }
   th.vertical span { display: inline-block; writing-mode: vertical-rl; transform: rotate(180deg); white-space: nowrap; }
-  tr.ok td.real { background: #e3f4ea; color: #1e7b45; font-weight: 700; }
-  tr.bajo td.real { background: #fbe7e5; color: #b3261e; font-weight: 700; }
-  tr.sin_capturar td { color: #9aa4b1; }
-  tfoot td { font-weight: 700; background: #f0f2f5; }
-  tr.correccion td { background: #fff3d6; }
+  tr.ok td.real { background: #dcfce7; color: #15803d; font-weight: 700; }
+  tr.bajo td.real { background: #fee2e2; color: #dc2626; font-weight: 700; }
+  tr.sin_capturar td { color: #94a3b8; }
+  tfoot td { font-weight: 700; background: #eef2ff; }
+  tr.correccion td { background: #fef3c7; }
   .no-print { display: none; }
   .firmas { display: flex; gap: 40px; margin: 12px 0; }
   .firmas div { flex: 1; border-top: 1px solid #000; padding-top: 4px; font-size: 12px; }
-  .pie { margin-top: 18px; color: #5f6b7a; font-size: 11px; border-top: 1px solid #d9dee5; padding-top: 6px; }
+  .pie { margin-top: 18px; color: #64748b; font-size: 11px; border-top: 1px solid #e2e8f0; padding-top: 6px; }
   @media print { body { padding: 0; } @page { size: A4 landscape; margin: 10mm; } }
 </style>
 </head>

@@ -49,7 +49,7 @@ def conectar(request):
     d = red.direcciones()
     try:
         import segno
-        qr = segno.make(d["ip"], error="m").svg_inline(scale=6, dark="#1f4e79", border=2)
+        qr = segno.make(d["ip"], error="m").svg_inline(scale=6, dark="#312e81", border=2)
     except ImportError:  # falta instalar segno: se muestran solo los links
         qr = ""
     return render(request, "nucleo/conectar.html", {"d": d, "qr": qr})
