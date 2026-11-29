@@ -109,3 +109,23 @@ class Ajustes(models.Model):
 
 def ajustes() -> Ajustes:
     return Ajustes.cargar()
+
+
+class Licencia(models.Model):
+    """Un solo renglón (pk=1): la licencia activada en esta planta y desde cuándo corre la evaluación.
+
+    Vive en la base de datos para que pase por los respaldos y no se pierda al actualizar el programa.
+    La lógica (revisar la firma, vencimientos, qué se permite) está en nucleo/licencia.py.
+    """
+
+    texto = models.TextField("licencia", blank=True)
+    evaluacion_desde = models.DateField("inicio de la evaluación")
+    activada = models.DateTimeField("activada", null=True, blank=True)
+    activada_por = models.CharField("activada por", max_length=150, blank=True)
+
+    class Meta:
+        verbose_name = "licencia"
+        verbose_name_plural = "licencia"
+
+    def __str__(self):
+        return "Licencia de la plataforma"

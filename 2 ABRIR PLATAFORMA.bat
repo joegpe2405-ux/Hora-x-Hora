@@ -10,7 +10,7 @@ if not exist .venv\Scripts\python.exe (
   pause
   exit /b 1
 )
-.venv\Scripts\python -c "import segno, zeroconf, PIL" >nul 2>&1 || .venv\Scripts\python -m pip install -q -r requirements.txt
+.venv\Scripts\python -c "import segno, zeroconf, PIL, cryptography" >nul 2>&1 || .venv\Scripts\python -m pip install -q -r requirements.txt
 REM Primero el respaldo (revisado) y despues los cambios de la actualizacion (si los hay)
 .venv\Scripts\python manage.py respaldar --antes-de-actualizar
 if errorlevel 3 (

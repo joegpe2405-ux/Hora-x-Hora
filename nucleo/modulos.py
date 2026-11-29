@@ -45,14 +45,22 @@ def opciones_de_rol() -> list:
     return [(m.nombre, [(f"{m.clave}:{r}", f"{m.nombre}: {e}") for r, e in m.roles]) for m in todos() if m.roles]
 
 
+def contratados() -> list[Modulo]:
+    """Servicios que incluye la licencia de esta planta (todos durante la evaluación)."""
+    from .licencia import estado
+    est = estado()
+    return [m for m in todos() if est.incluye(m.clave)]
+
+
 def visibles_para(usuario) -> list[Modulo]:
-    """Servicios que esa persona puede abrir: los públicos, más los que tiene asignados (todos si es admin)."""
+    """Servicios que esa persona puede abrir: los públicos, más los que tiene asignados (todos si es admin).
+    Solo los que incluye la licencia."""
     if usuario is None or not usuario.is_authenticated:
-        return [m for m in todos() if m.publico]
+        return [m for m in contratados() if m.publico]
     if usuario.es_admin:
-        return todos()
+        return contratados()
     propios = set(usuario.accesos.values_list("modulo", flat=True))
-    return [m for m in todos() if m.publico or m.para_todos or m.clave in propios]
+    return [m for m in contratados() if m.publico or m.para_todos or m.clave in propios]
 
 
 def modulo_de_request(request) -> Modulo | None:

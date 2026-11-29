@@ -35,6 +35,7 @@ urlpatterns = [
     path("salir/", nucleo.salir, name="salir"),
     path("conectar/", nucleo.conectar, name="conectar"),
     path("planta/", cambiar_planta, name="cambiar_planta"),
+    path("licencia/", nucleo.ver_licencia, name="licencia"),
     path("admin/", admin.site.urls),
     # Servicios
     path("horaxhora/", include("horaxhora.urls")),

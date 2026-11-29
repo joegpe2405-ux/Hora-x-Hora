@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block titulo %}Licencia · {{ plataforma_nombre }}{% endblock %}
+{% block contenido %}
+<div class="licencia">
+  <div class="panel">
+    <h1>{{ est.titulo }}</h1>
+    {% if est.mensaje %}<p class="{% if est.grave %}caja-error{% elif est.avisar %}caja-aviso{% else %}sub{% endif %}">{{ est.mensaje }}</p>{% endif %}
+    {% if est.error %}<p class="caja-error">La licencia guardada no se aceptó: {{ est.error }}</p>{% endif %}
+    <dl>
+      {% if est.datos %}
+        <dt>Número</dt><dd>{{ est.datos.id }}</dd>
+        <dt>Cliente</dt><dd>{{ est.datos.cliente }}</dd>
+        {% if est.datos.planta %}<dt>Planta</dt><dd>{{ est.datos.planta }}</dd>{% endif %}
+        <dt>Tipo</dt><dd>{{ est.tipo }}</dd>
+        <dt>Emitida</dt><dd>{{ est.datos.emitida|date:"d/m/Y" }}</dd>
+        <dt>Vence</dt><dd>{% if est.datos.vence %}{{ est.datos.vence|date:"d/m/Y" }}{% else %}No vence{% endif %}</dd>
+        {% if registro.activada %}<dt>Activada</dt><dd>{{ registro.activada|date:"d/m/Y H:i" }}{% if registro.activada_por %} por {{ registro.activada_por }}{% endif %}</dd>{% endif %}
+      {% else %}
+        <dt>Evaluación desde</dt><dd>{{ registro.evaluacion_desde|date:"d/m/Y" }}</dd>
+        <dt>Evaluación hasta</dt><dd>{{ est.hasta|date:"d/m/Y" }}</dd>
+      {% endif %}
+      <dt>Servicios incluidos</dt><dd>{% for m in incluidos %}{{ m.icono }} {{ m.nombre }}{% if not forloop.last %} · {% endif %}{% empty %}Ninguno{% endfor %}</dd>
+      <dt>Titular</dt><dd>{{ titular }}</dd>
+      <dt>Contacto</dt><dd>{{ contacto }}</dd>
+    </dl>
+    <p class="nota">Tus datos son tuyos: aunque la licencia venza, siempre puedes entrar, consultar, imprimir y exportar
+      a Excel todo lo capturado. Los respaldos siguen corriendo.</p>
+  </div>
+
+  {% if user.es_admin %}
+  <form class="panel" method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+    <h2>Activar una licencia</h2>
+    <p class="sub">Pega el texto de la licencia que te mandaron (empieza con «PLAT1.») o elige el archivo .lic.</p>
+    {% if error %}<p class="caja-error">{{ error }}</p>{% endif %}
+    <textarea name="texto" aria-label="Texto de la licencia" placeholder="PLAT1.…">{{ texto }}</textarea>
+    <div class="acciones">
+      <input type="file" name="archivo" accept=".lic,.txt">
+      <button class="btn btn-primario" name="accion" value="activar">Activar licencia</button>
+    </div>
+  </form>
+  {% if est.datos %}
+  <form method="post" class="acciones">
+    {% csrf_token %}
+    <button class="btn btn-secundario" name="accion" value="quitar">Quitar la licencia de esta PC</button>
+  </form>
+  {% endif %}
+  {% endif %}
+</div>
+{% endblock %}
