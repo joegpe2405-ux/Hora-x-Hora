@@ -1,4 +1,5 @@
 from django.contrib.auth import login, logout
+from django.contrib.auth.decorators import login_required
 from django.shortcuts import redirect, render
 from django.utils.http import url_has_allowed_host_and_scheme
 
@@ -15,7 +16,7 @@ def inicio(request):
         propios = usuario.roles_en(m.clave) if usuario else []
         rol = " · ".join(m.etiqueta_rol(r) for r in propios)
         tarjetas.append({"m": m, "rol": rol or ("Administrador" if usuario and usuario.es_admin else None)})
-    ocultos = [] if usuario else [m for m in modulos.todos() if not m.publico]
+    ocultos = [] if usuario else [m for m in modulos.contratados() if not m.publico]
     return render(request, "nucleo/inicio.html", {"tarjetas": tarjetas, "ocultos": ocultos})
 
 
@@ -54,3 +55,40 @@ def conectar(request):
         qr = ""
     return render(request, "nucleo/conectar.html", {"d": d, "qr": qr})
 
+
+
+@login_required
+def ver_licencia(request):
+    """Estado de la licencia y, para el administrador, activar una nueva."""
+    from django.contrib import messages
+    from django.core.exceptions import PermissionDenied
+
+    from . import licencia
+
+    error = None
+    texto = ""
+    if request.method == "POST":
+        if not request.user.es_admin:
+            raise PermissionDenied
+        if request.POST.get("accion") == "quitar":
+            licencia.quitar()
+            messages.success(request, "Se quitó la licencia.")
+            return redirect("licencia")
+        archivo = request.FILES.get("archivo")
+        texto = request.POST.get("texto", "")
+        if archivo:
+            texto = archivo.read(20_000).decode("utf-8", errors="ignore")
+        try:
+            datos = licencia.activar(texto, request.user)
+        except licencia.LicenciaInvalida as e:
+            error = str(e)
+        else:
+            messages.success(request, f"Licencia {datos['id']} activada para {datos['cliente']}.")
+            return redirect("licencia")
+    est = licencia.estado()
+    incluidos = [m for m in modulos.todos() if est.incluye(m.clave)]
+    return render(request, "nucleo/licencia.html", {
+        "est": est, "incluidos": incluidos, "error": error, "texto": texto,
+        "titular": licencia.TITULAR, "contacto": licencia.CONTACTO,
+        "registro": licencia._registro(),
+    })

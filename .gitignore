@@ -24,3 +24,8 @@ plataforma.log
 # Documentos digitalizados que esperan a que la red responda
 documentos_pendientes/
 archivo-horaxhora/
+
+# Licencias: la llave privada del titular y las licencias emitidas nunca van en el proyecto
+*.pem
+*.lic
+emitidas.csv

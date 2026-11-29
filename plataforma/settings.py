@@ -58,6 +58,7 @@ MIDDLEWARE = [
     "django.contrib.auth.middleware.AuthenticationMiddleware",
     "django.contrib.messages.middleware.MessageMiddleware",
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
+    "nucleo.middleware.ControlDeLicencia",  # servicios incluidos y modo solo consulta (nucleo/licencia.py)
 ]
 
 ROOT_URLCONF = "plataforma.urls"

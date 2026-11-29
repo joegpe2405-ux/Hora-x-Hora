@@ -6,3 +6,4 @@ pytest-django>=4.9
 segno>=1.6
 zeroconf>=0.130
 Pillow>=10.1
+cryptography>=42

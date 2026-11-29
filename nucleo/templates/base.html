@@ -35,12 +35,17 @@
       {% endif %}
     </span>
   </header>
+  {% if licencia.avisar and licencia.grave or licencia.avisar and user.es_admin %}
+  <div class="franja-licencia {% if licencia.grave %}grave{% endif %}" role="status">
+    {{ licencia.mensaje }}{% if user.is_authenticated %} <a href="{% url 'licencia' %}">Ver licencia</a>{% endif %}
+  </div>
+  {% endif %}
   {% block subbarra %}{% endblock %}
   <main class="{% block clase_main %}{% endblock %}">
     {% if messages %}<ul class="mensajes">{% for m in messages %}<li class="{% if m.level_tag == 'error' %}caja-error{% elif m.level_tag == 'success' %}caja-ok-chica{% else %}caja-aviso{% endif %}">{{ m }}</li>{% endfor %}</ul>{% endif %}
     {% block contenido %}{% endblock %}
   </main>
-  <footer class="pie-version"><a href="{% url 'conectar' %}">📱 Abrir en celular</a> · Versión {{ plat_version }} · {{ plat_carpeta }}</footer>
+  <footer class="pie-version"><a href="{% url 'conectar' %}">📱 Abrir en celular</a>{% if user.is_authenticated %} · <a href="{% url 'licencia' %}">Licencia</a>{% endif %} · Versión {{ plat_version }} · {{ plat_carpeta }}</footer>
   {% block scripts %}{% endblock %}
 </body>
 </html>

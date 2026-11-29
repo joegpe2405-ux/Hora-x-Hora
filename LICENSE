@@ -1,7 +1,19 @@
+Plataforma de Planta
 Copyright (c) 2026 [NOMBRE DEL TITULAR]. Todos los derechos reservados.
 
-Este software y su documentación son propiedad del autor. Queda prohibido copiarlo, modificarlo,
-distribuirlo, sublicenciarlo o venderlo, total o parcialmente, sin una licencia o contrato por escrito
-del autor. El uso se rige por los términos de esa licencia o contrato.
+Este software y su documentación son propiedad de [NOMBRE DEL TITULAR] ("el Titular"). Están protegidos por la
+Ley Federal del Derecho de Autor y los tratados internacionales aplicables.
 
-EL SOFTWARE SE ENTREGA "TAL CUAL", SIN GARANTÍAS DE NINGÚN TIPO, SALVO LO QUE ESTABLEZCA ESE CONTRATO.
+Su uso solo está permitido con una licencia vigente emitida por el Titular y conforme al Contrato de Licencia de
+Uso de Software (docs/licencias/CONTRATO-DE-LICENCIA.md) o al contrato por escrito que lo sustituya. Sin esa
+licencia, el software puede usarse únicamente durante el periodo de evaluación de 30 días que trae integrado.
+
+Queda prohibido, salvo autorización por escrito del Titular: copiarlo para instalarlo en más plantas o equipos de
+los licenciados; modificarlo, descompilarlo o eludir su control de licencias; distribuirlo, sublicenciarlo,
+rentarlo o venderlo, total o parcialmente.
+
+Los datos que el cliente capture con el software son propiedad del cliente.
+
+EL SOFTWARE SE ENTREGA "TAL CUAL", SIN GARANTÍAS DE NINGÚN TIPO, SALVO LO QUE ESTABLEZCA EL CONTRATO DE LICENCIA.
+
+Contacto: [CORREO O TELÉFONO DE CONTACTO]

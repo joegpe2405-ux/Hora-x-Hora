@@ -92,7 +92,8 @@ Ordenada por sistema, para que cada responsable vea solo lo suyo.
 | Servidor web | Waitress (Windows o Linux), puerto 80 u 8020 |
 | Red local | Nombre `plataforma.local` (mDNS) y acceso por QR |
 | Exportaciones | Excel (openpyxl), PDF e imágenes (Pillow) |
-| Pruebas | pytest: 695 pruebas automáticas |
+| Licencias | Firma Ed25519 (cryptography), revisada sin internet |
+| Pruebas | pytest: 720 pruebas automáticas |
 
 ```
 nucleo/        inicio, entrar/salir, diseño, ajustes, respaldos y restauración
@@ -140,6 +141,18 @@ Configuración por variables de entorno (`PLAT_NOMBRE`, `PLAT_DB_PATH`, `PLAT_RE
 
 Los catálogos que vienen en el paquete (líneas, modelos, BOM y números de parte) son **ficticios**, solo de ejemplo.
 
+## Licencias
+
+Sin licencia, la plataforma funciona completa **30 días de evaluación**. Con una licencia activada funcionan los
+servicios que incluye hasta que vence; luego hay **15 días de gracia** y después queda en **solo consulta** (se ve
+y exporta todo, pero no se captura). Los datos nunca se borran.
+
+Las licencias son un texto firmado digitalmente que se revisa sin internet. Se activan en **Licencia** (al pie de
+cada página) y se emiten con `scripts/licencias/emitir.py`, que solo funciona en la PC del titular.
+
+- [Cómo emitir licencias](docs/licencias/COMO-EMITIR-LICENCIAS.md) (para quien vende la plataforma)
+- [Contrato de licencia de uso](docs/licencias/CONTRATO-DE-LICENCIA.md) (plantilla)
+
 ## Documentación
 
 - [Guía de uso y administración](docs/GUIA-DE-USO.md)
@@ -153,4 +166,5 @@ Los catálogos que vienen en el paquete (líneas, modelos, BOM y números de par
 
 ## Licencia
 
-Software propietario. Todos los derechos reservados. Ver [LICENSE](LICENSE).
+Software propietario. Todos los derechos reservados. Ver [LICENSE](LICENSE) y el
+[contrato de licencia](docs/licencias/CONTRATO-DE-LICENCIA.md).

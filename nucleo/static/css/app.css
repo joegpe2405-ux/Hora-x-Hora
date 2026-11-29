@@ -423,3 +423,15 @@ body .subbar a.activo { color: var(--brand); }
     box-shadow: -10px 0 8px -8px rgba(29, 35, 43, .25);
   }
 }
+
+/* Licencia: franja de aviso arriba de cada pantalla y página de la licencia */
+.franja-licencia { background: var(--warn-bg); color: var(--warn); padding: 8px 16px; font-weight: 600; font-size: .95rem; text-align: center; }
+.franja-licencia.grave { background: var(--bad-bg); color: var(--bad); }
+.franja-licencia a { color: inherit; text-decoration: underline; margin-left: 6px; }
+.licencia { max-width: 760px; margin: 0 auto; display: grid; gap: 16px; }
+.licencia dl { display: grid; grid-template-columns: max-content 1fr; gap: 6px 16px; margin: 0; }
+.licencia dt { color: var(--muted); }
+.licencia dd { margin: 0; font-weight: 600; overflow-wrap: anywhere; }
+.licencia textarea { width: 100%; min-height: 110px; font-family: ui-monospace, monospace; font-size: .85rem; box-sizing: border-box; }
+.licencia .acciones { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-top: 10px; }
+.licencia .nota { font-size: .85rem; color: var(--muted); }
