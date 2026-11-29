@@ -16,7 +16,7 @@ class Modulo:
     nombre: str                     # como se ve en pantalla (ej. "Hora x Hora")
     descripcion: str                # una línea para la tarjeta del inicio
     url: str                        # nombre de la URL de entrada (ej. "reportes:tablero")
-    icono: str = "•"                # letra o símbolo de la tarjeta
+    icono: str = "punto"            # ícono de línea (clase .icono-<nombre> en css/app.css)
     roles: tuple = field(default_factory=tuple)  # ((clave, etiqueta), ...)
     publico: bool = False           # True = se puede ver sin iniciar sesión (ej. tableros de planta)
     varios_roles: bool = False      # True = una persona puede tener más de un rol en este servicio

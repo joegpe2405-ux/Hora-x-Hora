@@ -8,7 +8,7 @@
 <div class="servicios-grid">
   {% for t in tarjetas %}
   <a class="panel servicio" href="{{ t.m.href }}">
-    <span class="servicio-icono" aria-hidden="true">{{ t.m.icono }}</span>
+    <span class="servicio-icono" aria-hidden="true"><span class="icono icono-{{ t.m.icono }}"></span></span>
     <h2>{{ t.m.nombre }}</h2>
     <p>{{ t.m.descripcion }}</p>
     <div class="pie">
@@ -19,12 +19,12 @@
   {% endfor %}
   {% for m in ocultos %}
   <a class="panel servicio servicio-bloqueado" href="{% url 'entrar' %}?next={{ m.href|urlencode }}">
-    <span class="servicio-icono" aria-hidden="true">{{ m.icono }}</span>
+    <span class="servicio-icono" aria-hidden="true"><span class="icono icono-{{ m.icono }}"></span></span>
     <h2>{{ m.nombre }}</h2>
     <p>{{ m.descripcion }}</p>
     <div class="pie"><span class="chip chip-abierta">Con usuario y PIN</span><span class="btn">Entrar</span></div>
   </a>
   {% endfor %}
 </div>
-<p class="inicio-celular"><a class="btn" href="{% url 'conectar' %}">📱 Abrir en celular (código QR)</a></p>
+<p class="inicio-celular"><a class="btn" href="{% url 'conectar' %}"><span class="icono icono-celular" aria-hidden="true"></span> Abrir en celular (código QR)</a></p>
 {% endblock %}
