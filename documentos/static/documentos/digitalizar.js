@@ -136,15 +136,15 @@
 
   function numerar() {
     hojas.forEach((h, i) => { h.nodo.querySelector(".doc-n").textContent = "Hoja " + (i + 1); });
-    txtCamara.textContent = hojas.length ? "📷 Agregar otra hoja" : "📷 Tomar foto";
+    txtCamara.textContent = hojas.length ? "Agregar otra hoja" : "Tomar foto";
   }
 
   function nodoHoja(hoja) {
     const div = document.createElement("div");
     div.className = "doc-hoja procesando";
     div.innerHTML = '<img alt=""><div class="doc-hoja-pie"><strong class="doc-n"></strong>' +
-      '<span><button type="button" class="btn" data-girar title="Girar">↻</button> ' +
-      '<button type="button" class="btn" data-quitar title="Quitar esta hoja">✕</button></span></div>';
+      '<span><button type="button" class="btn" data-girar title="Girar" aria-label="Girar"><span class="icono icono-girar" aria-hidden="true"></span></button> ' +
+      '<button type="button" class="btn" data-quitar title="Quitar esta hoja" aria-label="Quitar esta hoja"><span class="icono icono-quitar" aria-hidden="true"></span></button></span></div>';
     div.querySelector("[data-girar]").onclick = () => { hoja.giro = (hoja.giro + 1) % 4; refrescar(hoja); };
     div.querySelector("[data-quitar]").onclick = () => {
       hojas.splice(hojas.indexOf(hoja), 1);

@@ -32,7 +32,7 @@ def _hoja_cruda():
         i += 1
     propias = {}
     for f in filas[i:]:
-        if len(f) == 6 and f[0] == "G" and f[1]:
+        if len(f) == 6 and f[0] == "P1" and f[1]:
             ops = propias.setdefault(f[1], [])
             op = (f[2], f[3], f[4], f[5])
             if op not in ops:  # el bloque de EMP1 viene dos veces, idéntico
@@ -57,7 +57,7 @@ def test_cada_linea_tiene_exactamente_sus_operaciones_de_la_hoja():
     assert set(propias) == {"LIN2", "LIN3", "LIN4", "EMP1", "EMP2", "EMP3"}
     for linea, ops in plataforma.items():
         assert ops == propias.get(linea, generales), linea
-    # LIN5 (planta D) no tiene bloque de excepciones: usa la lista general
+    # LIN5 (Planta 2) no tiene bloque de excepciones: usa la lista general
     assert plataforma["LIN5"] == generales and len(generales) == 11
     assert {l: len(o) for l, o in plataforma.items()} == {"LIN2": 9, "LIN3": 7, "LIN4": 6, "EMP1": 4, "EMP2": 4,
                                                          "EMP3": 4, "LIN5": 11}
@@ -90,7 +90,7 @@ def test_cargar_operaciones_dos_veces_no_cambia_nada(capsys):
     call_command("cargar_operaciones", "--revisar")
     salida = capsys.readouterr().out
     assert "Coincide con la hoja: 45 operaciones activas." in salida
-    assert "G EMP1 1090" in salida  # avisa del bloque repetido
+    assert "P1 EMP1 1090" in salida  # avisa del bloque repetido
 
 
 ENCABEZADO_G = "OPERACIÓN,PROCESO,DESCRIPCIÓN,APLICA A,CONFIRMA,COMENTARIO / CORRECCIÓN"
@@ -104,17 +104,17 @@ def _csv(tmp_path, *lineas, nombre="ops.csv", codificacion="utf-8-sig"):
 
 
 @pytest.mark.parametrize("lineas,mensaje", [
-    ([ENCABEZADO_E, "G,LIN9,OP 1,Torque,,"], "La línea LIN9 (planta G) no existe"),
-    ([ENCABEZADO_E, "D,LIN2,OP 1,Torque,,"], "es de la planta G"),
+    ([ENCABEZADO_E, "P1,LIN9,OP 1,Torque,,"], "La línea LIN9 (planta P1) no existe"),
+    ([ENCABEZADO_E, "P2,LIN2,OP 1,Torque,,"], "es de la planta P1"),
     ([ENCABEZADO_G, "10,Ensamble,,LIN2,SI,"], "«APLICA A» dice «LIN2»"),
     ([ENCABEZADO_G, "10,Ensamble,,TODAS,NO,"], "CONFIRMA dice «NO»"),
     ([ENCABEZADO_G, "10,Ensamble,,TODAS,,"], "CONFIRMA dice «»"),
-    ([ENCABEZADO_E, "G,LIN2,OP 1,Torque,,", "G,LIN2,OP 1,Helio,,"], "viene dos veces con datos distintos"),
-    ([ENCABEZADO_E, "G,LIN2,OP 1,,,"], "falta la operación o el proceso"),
-    ([ENCABEZADO_E, "G,,OP 1,Torque,,"], "falta la planta o la línea"),
-    (["G,LIN2,OP 1,Torque,,"], "no está debajo de un encabezado"),
-    (["PLANTA,LÍNEA,OPERACIÓN", "G,LIN2,OP 1"], "faltan columnas (proceso)"),
-    ([ENCABEZADO_E, "G,LIN2," + "X" * 31 + ",Torque,,"], "es muy largo"),
+    ([ENCABEZADO_E, "P1,LIN2,OP 1,Torque,,", "P1,LIN2,OP 1,Helio,,"], "viene dos veces con datos distintos"),
+    ([ENCABEZADO_E, "P1,LIN2,OP 1,,,"], "falta la operación o el proceso"),
+    ([ENCABEZADO_E, "P1,,OP 1,Torque,,"], "falta la planta o la línea"),
+    (["P1,LIN2,OP 1,Torque,,"], "no está debajo de un encabezado"),
+    (["PLANTA,LÍNEA,OPERACIÓN", "P1,LIN2,OP 1"], "faltan columnas (proceso)"),
+    ([ENCABEZADO_E, "P1,LIN2," + "X" * 31 + ",Torque,,"], "es muy largo"),
     ([",,,,,"], "no tiene operaciones"),
 ])
 def test_hoja_con_errores_no_cambia_nada(tmp_path, lineas, mensaje):
@@ -129,7 +129,7 @@ def test_un_error_en_cualquier_bloque_detiene_todo(tmp_path):
     """Aunque las demás líneas estén bien, si una falla no se carga ninguna (nada a medias)."""
     antes = _foto()
     ruta = _csv(tmp_path, ENCABEZADO_G, "10,Ensamble,OP 10 - Ensamble,TODAS,SI,", "", ENCABEZADO_E,
-                "G,LIN2,OP 1,Torque,,", "", ENCABEZADO_E, "G,LIN8,OP 2,Torque,,")
+                "P1,LIN2,OP 1,Torque,,", "", ENCABEZADO_E, "P1,LIN8,OP 2,Torque,,")
     with pytest.raises(CommandError):
         call_command("cargar_operaciones", "--archivo", str(ruta))
     assert _foto() == antes
@@ -165,9 +165,9 @@ def test_lo_que_sale_de_la_hoja_se_desactiva_si_un_folio_lo_usa_y_lo_nuevo_entra
                 continue
             if linea == "LIN2" and a == "OP 2040":
                 b = "Torque final"
-            lineas.append(f'G,{linea},{a},{b},{c},"{d}"')
+            lineas.append(f'P1,{linea},{a},{b},{c},"{d}"')
             if linea == "LIN2" and a == "OP 2090":
-                lineas.append("G,LIN2,OP 2099,Empaque,,")
+                lineas.append("P1,LIN2,OP 2099,Empaque,,")
         lineas.append("")
     call_command("cargar_operaciones", "--archivo", str(_csv(tmp_path, *lineas)))
     salida = capsys.readouterr().out
@@ -212,7 +212,7 @@ def test_tambien_lee_el_xlsx_si_no_esta_cifrado(tmp_path):
 
 
 def test_linea_nueva_sin_bloque_recibe_la_lista_general():
-    Linea.objects.create(planta=Planta.objects.get(codigo="D"), codigo="LIN6", nombre="LIN6")
+    Linea.objects.create(planta=Planta.objects.get(codigo="P2"), codigo="LIN6", nombre="LIN6")
     call_command("cargar_operaciones")
     generales, _ = _hoja_cruda()
     assert _en_plataforma()["LIN6"] == generales

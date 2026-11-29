@@ -19,7 +19,7 @@ def test_crea_lideres_con_pin_y_lineas(db, tmp_path):
     mario = Usuario.objects.get(username="mario.torres")
     assert (str(mario), mario.rol_en("horaxhora")) == ("Mario Torres", roles.LIDER)
     assert mario.verificar_pin("4821")
-    assert mario.lineas.count() == 7  # TODAS = todas las plantas (6 de G + LIN5 de D)
+    assert mario.lineas.count() == 7  # TODAS = todas las plantas (6 de la Planta 1 + LIN5 de la Planta 2)
     lucia = Usuario.objects.get(username="lucia.mendez")
     assert sorted(lucia.lineas.values_list("codigo", flat=True)) == ["LIN2", "LIN3"]
 

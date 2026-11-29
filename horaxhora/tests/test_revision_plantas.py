@@ -26,18 +26,18 @@ def test_objetivo_de_empresa_duplicado_se_rechaza(db):
 
 
 def test_objetivo_de_planta_duplicado_se_rechaza(db):
-    d = Planta.objects.get(codigo="D")
+    d = Planta.objects.get(codigo="P2")
     ObjetivoOEE.objects.create(anio=2026, mes=11, planta=d, porcentaje=75)
     with pytest.raises(ValidationError):
         ObjetivoOEE(anio=2026, mes=11, planta=d, porcentaje=80).full_clean()
 
 
 def test_objetivo_de_linea_toma_la_planta_de_la_linea(db):
-    """Planta G + línea LIN5 (que es de D): se corrige a D al guardar."""
+    """Planta 1 + línea LIN5 (que es de la Planta 2): se corrige a la Planta 2 al guardar."""
     lin5 = Linea.objects.get(codigo="LIN5")
-    o = ObjetivoOEE.objects.create(anio=2026, mes=11, planta=Planta.objects.get(codigo="G"), linea=lin5,
+    o = ObjetivoOEE.objects.create(anio=2026, mes=11, planta=Planta.objects.get(codigo="P1"), linea=lin5,
                                    porcentaje=99)
-    assert o.planta.codigo == "D"
+    assert o.planta.codigo == "P2"
     assert objetivo_oee(lin5, 2026, 11) == 99
 
 

@@ -23,7 +23,7 @@
     {# inputmode="none": el celular o tableta no abre su teclado encima del PAD; un teclado físico sí escribe #}</div>
   <div class="teclado">
     {% for n in "123456789" %}<button type="button" class="btn" data-n="{{ n }}">{{ n }}</button>{% endfor %}
-    <button type="button" class="btn" data-borrar aria-label="Borrar">⌫</button>
+    <button type="button" class="btn" data-borrar aria-label="Borrar"><span class="icono icono-borrar" aria-hidden="true"></span></button>
     <button type="button" class="btn" data-n="0">0</button>
     <button type="submit" class="btn btn-primario">Entrar</button>
   </div>

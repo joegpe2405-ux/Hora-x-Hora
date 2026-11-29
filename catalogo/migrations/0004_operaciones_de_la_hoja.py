@@ -20,7 +20,7 @@ GENERALES = [
 ]
 
 EXCEPCIONES = {
-    ('G', 'LIN2'): [
+    ('P1', 'LIN2'): [
         ('OP 2010', 'Ensamble', '', ''),
         ('OP 2025', 'Ensamble', '', ''),
         ('OP 2030', 'Ensamble', '', ''),
@@ -31,7 +31,7 @@ EXCEPCIONES = {
         ('OP 2080', 'Helio', '', ''),
         ('OP 2090', 'Confirmación', '', ''),
     ],
-    ('G', 'LIN3'): [
+    ('P1', 'LIN3'): [
         ('OP 3010', 'Assembly', '', ''),
         ('OP 3020', 'Torque', '', ''),
         ('OP 3025', 'Torque', '', 'Solo aplica para UV62 EVX (o sea solo se usa esa operación para ese modelo)'),
@@ -40,7 +40,7 @@ EXCEPCIONES = {
         ('OP 3050', 'Helio', '', ''),
         ('OP 3060', 'Confirmación', '', ''),
     ],
-    ('G', 'LIN4'): [
+    ('P1', 'LIN4'): [
         ('4010', 'Assembly', '', ''),
         ('4020', 'Torque', '', ''),
         ('4030', '0°', '', ''),
@@ -48,19 +48,19 @@ EXCEPCIONES = {
         ('4050', 'Helio', '', ''),
         ('4060', 'Confirmación', '', ''),
     ],
-    ('G', 'EMP1'): [
+    ('P1', 'EMP1'): [
         ('1090', 'Stud Bolt', '', ''),
         ('1100', 'Etiquetado', '', ''),
         ('1110', 'Inspección', '', ''),
         ('1115', 'Package', '', ''),
     ],
-    ('G', 'EMP2'): [
+    ('P1', 'EMP2'): [
         ('2110', 'Stud Bolt', '', ''),
         ('2120', 'Bolt check y Etiquetado', '', ''),
         ('2130-A', 'Inspección', '', ''),
         ('2130-B', 'Package', '', ''),
     ],
-    ('G', 'EMP3'): [
+    ('P1', 'EMP3'): [
         ('3090', 'Stud Bolt', '', ''),
         ('3100', 'Bolt check y Etiquetado', '', ''),
         ('3110', 'Inspección', '', ''),

@@ -10,7 +10,7 @@ class DesensambleConfig(AppConfig):
     verbose_name = "Desensamble"
     default_auto_field = "django.db.models.BigAutoField"
     modulo = Modulo(
-        clave="desensamble", nombre="Desensamble", icono="⚙",
+        clave="desensamble", nombre="Desensamble", icono="llave",
         descripcion="Folios de lotes con falla: validación del auditor y de Calidad, captura de scrap y "
                     "recuperadas, tablero y dashboard.",
         url="desensamble:inicio", roles=ROLES, publico=False, orden=20,

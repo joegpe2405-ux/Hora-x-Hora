@@ -10,7 +10,7 @@ class DocumentosConfig(AppConfig):
     verbose_name = "Digitalizar Documentos"
     default_auto_field = "django.db.models.BigAutoField"
     modulo = Modulo(
-        clave="documentos", nombre="Digitalizar Documentos", icono="📷",
+        clave="documentos", nombre="Digitalizar Documentos", icono="camara",
         descripcion="Toma foto a una hoja con el celular, contesta qué documento es y se guarda como PDF "
                     "en la carpeta compartida de la red.",
         url="documentos:digitalizar", roles=ROLES, orden=30,

@@ -5,9 +5,34 @@
 {% block extrahead %}{{ block.super }}
 <link rel="icon" href="{% estatico 'img/logo.jpg' %}">
 <style>
+  /* Misma estética que la plataforma: barra oscura y acento índigo (el modo oscuro del panel se respeta) */
+  :root {
+    --secondary: #4c3fd1;
+    --accent: #d9d5fb;
+    --header-color: #eeecfd;
+    --header-branding-color: #ffffff;
+    --header-bg: #4c3fd1;
+    --header-link-color: #ffffff;
+    --button-bg: #4c3fd1;
+    --button-hover-bg: #3d31b8;
+    --default-button-bg: #3d31b8;
+    --default-button-hover-bg: #4c3fd1;
+    --object-tools-bg: #718ebf;
+    --object-tools-hover-bg: #4c3fd1;
+    --font-family-primary: "Inter", "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif,
+      "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+  }
+  @media (prefers-color-scheme: light) {
+    :root { --primary: #7b70ea; --breadcrumbs-bg: #3a2db8; --breadcrumbs-fg: #d9d5fb;
+            --link-fg: #4c3fd1; --link-hover-color: #2e2491; --link-selected-fg: #4c3fd1; --selected-row: #eeecfd; }
+  }
+  html[data-theme="light"] { --primary: #7b70ea; --breadcrumbs-bg: #3a2db8; --breadcrumbs-fg: #d9d5fb;
+            --link-fg: #4c3fd1; --link-hover-color: #2e2491; --link-selected-fg: #4c3fd1; --selected-row: #eeecfd; }
+  #header { background: linear-gradient(110deg, #5d50f2 0%, #4335cc 55%, #3a2db8 100%); }
+  .button, input[type=submit], input[type=button], .submit-row input, a.button { border-radius: 8px; }
   #site-name a { display: inline-flex; align-items: center; gap: 12px; }
   #site-name .logo-admin {
-    height: 36px; width: 36px; object-fit: contain; background: #fff; border-radius: 6px; padding: 2px;
+    height: 36px; width: 36px; object-fit: contain; background: #fff; border-radius: 10px; padding: 2px;
   }
   /* Marca de agua del logo en el panel */
   body::after {

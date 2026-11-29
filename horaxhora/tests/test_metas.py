@@ -14,7 +14,7 @@ def test_meta_bloque(minutos, esperado):
 
 
 def test_lineas_iniciales(db):
-    assert list(Linea.objects.filter(planta__codigo="G").order_by("codigo").values_list("codigo", flat=True)) == [
+    assert list(Linea.objects.filter(planta__codigo="P1").order_by("codigo").values_list("codigo", flat=True)) == [
         "EMP1", "EMP2", "EMP3", "LIN2", "LIN3", "LIN4",
     ]
 

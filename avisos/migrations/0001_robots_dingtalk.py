@@ -27,7 +27,7 @@ class Migration(migrations.Migration):
                 (
                     "nombre",
                     models.CharField(
-                        help_text="Para reconocerlo aquí, por ejemplo «Calidad Planta G».",
+                        help_text="Para reconocerlo aquí, por ejemplo «Calidad Planta 1».",
                         max_length=80,
                         verbose_name="grupo",
                     ),
