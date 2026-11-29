@@ -1,10 +1,10 @@
 # Contrato de Licencia de Uso de Software · Plataforma de Planta
 
 > **Plantilla.** Antes de firmarla con un cliente, reemplaza todo lo que está entre corchetes
-> (`[NOMBRE DEL TITULAR]`, etc.) y pídele a un abogado que la revise para tu caso. Los espacios por llenar
+> (`[RFC DEL TITULAR]`, etc.) y pídele a un abogado que la revise para tu caso. Los espacios por llenar
 > se listan en [COMO-EMITIR-LICENCIAS.md](COMO-EMITIR-LICENCIAS.md#1-datos-por-llenar).
 
-Contrato que celebran, por una parte, **[NOMBRE DEL TITULAR]**, con RFC **[RFC DEL TITULAR]** y domicilio en
+Contrato que celebran, por una parte, **José Flores**, con RFC **[RFC DEL TITULAR]** y domicilio en
 **[DOMICILIO DEL TITULAR]** (en adelante, **"el Titular"**), y por la otra **[RAZÓN SOCIAL DEL CLIENTE]**, con RFC
 **[RFC DEL CLIENTE]** y domicilio en **[DOMICILIO DEL CLIENTE]**, representada por **[REPRESENTANTE DEL CLIENTE]**
 (en adelante, **"el Cliente"**), al tenor de las siguientes declaraciones y cláusulas.
@@ -119,7 +119,7 @@ Firmado en **[CIUDAD Y ESTADO]**, el **[FECHA]**.
 | El Titular | El Cliente |
 |---|---|
 | <br><br>______________________________ | <br><br>______________________________ |
-| [NOMBRE DEL TITULAR] | [REPRESENTANTE DEL CLIENTE], en representación de [RAZÓN SOCIAL DEL CLIENTE] |
+| José Flores | [REPRESENTANTE DEL CLIENTE], en representación de [RAZÓN SOCIAL DEL CLIENTE] |
 
 ---
 

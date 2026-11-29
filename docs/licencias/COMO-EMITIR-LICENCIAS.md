@@ -7,18 +7,18 @@ cómo se activan y qué pasa cuando vencen.
 
 ## 1. Datos por llenar
 
-Mientras la empresa no tenga nombre, estos textos están como espacios por llenar. Búscalos y reemplázalos:
+Estos textos están como espacios por llenar. Búscalos y reemplázalos:
 
 | Texto | Dónde aparece |
 |---|---|
-| `[NOMBRE DEL TITULAR]` | `LICENSE`, `nucleo/licencia.py` (`TITULAR`), `docs/licencias/CONTRATO-DE-LICENCIA.md` |
+| Titular: ya dice **José Flores**. Si cambia (p. ej. a una empresa), edítalo en: | `LICENSE`, `nucleo/licencia.py` (`TITULAR`), `docs/licencias/CONTRATO-DE-LICENCIA.md` |
 | `[CORREO O TELÉFONO DE CONTACTO]` | `LICENSE`, `nucleo/licencia.py` (`CONTACTO`), contrato |
 | `[RFC DEL TITULAR]`, `[DOMICILIO DEL TITULAR]` | Contrato |
 | `[CIUDAD Y ESTADO]` | Contrato (tribunales y lugar de firma) |
 | `[HORARIO DE SOPORTE]`, `[TIEMPO DE RESPUESTA]`, `[DÍAS DE GARANTÍA]`, `[AÑOS DE CONFIDENCIALIDAD]` | Contrato |
 | Datos del cliente (`[RAZÓN SOCIAL DEL CLIENTE]`, etc.) | Contrato y su Anexo A, uno por cliente |
 
-Para encontrarlos todos: `git grep -n "\[NOMBRE DEL TITULAR\]\|\[CORREO O TELÉFONO"`.
+Para encontrarlos todos: `git grep -n "\[CORREO O TELÉFONO\|\[RFC DEL TITULAR"`.
 
 ---
 

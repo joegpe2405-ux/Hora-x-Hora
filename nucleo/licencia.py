@@ -20,8 +20,8 @@ from . import formato_licencia as formato
 from .formato_licencia import LicenciaInvalida
 
 # ---------------------------------------------------------------------------------------------------------------
-# DATOS DEL TITULAR. Reemplaza estos textos cuando la empresa tenga nombre (también en LICENSE y en el contrato).
-TITULAR = "[NOMBRE DEL TITULAR]"
+# DATOS DEL TITULAR (también en LICENSE y en el contrato). Si cambian, cámbialos en los tres lugares.
+TITULAR = "José Flores"
 CONTACTO = "[CORREO O TELÉFONO DE CONTACTO]"
 
 # Llave pública con la que se revisan las licencias. La escribe sola scripts/licencias/generar_llaves.py.
