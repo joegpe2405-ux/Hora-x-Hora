@@ -11,24 +11,29 @@
 </head>
 <body class="{% block body_class %}{% endblock %} {% if modulo_actual %}mod-{{ modulo_actual.clave }}{% endif %}">
   <div class="marca-agua" aria-hidden="true"></div>
-  {% comment %}Barra superior: la MISMA en todas las secciones (título fijo, mismos botones en el mismo
-  lugar); solo cambia el resaltado de la sección activa. Lo propio de cada servicio (planta, buscador,
-  pestañas) va en la segunda barra, el bloque "subbarra".{% endcomment %}
-  <header class="topbar">
+  {% comment %}Menú lateral (en celular y tableta se vuelve la barra de arriba): el MISMO en todas las secciones;
+  solo cambia el resaltado de la sección activa. Arriba del contenido va la barra con el título de la sección y la
+  sesión. Lo propio de cada servicio (planta, buscador, pestañas) va en la segunda barra, el bloque "subbarra".{% endcomment %}
+  <aside class="lateral">
     <a class="marca" href="{% url 'inicio' %}" title="Inicio de la plataforma">
       <img class="logo" src="{% estatico 'img/logo.jpg' %}" alt="Logo de la empresa">
       <span>{{ plataforma_nombre }}</span>
     </a>
     {% if modulos_menu|length > 1 or modulo_actual %}
     <nav class="servicios" aria-label="Servicios">
-      <a href="{% url 'inicio' %}" class="{% if not modulo_actual %}activo{% endif %}">Inicio</a>
+      <a href="{% url 'inicio' %}" class="{% if not modulo_actual %}activo{% endif %}"><span class="icono-servicio" aria-hidden="true">🏠</span> Inicio</a>
       {% for m in modulos_menu %}<a href="{{ m.href }}" class="{% if m == modulo_actual %}activo{% endif %}"><span class="icono-servicio" aria-hidden="true">{{ m.icono }}</span> {{ m.nombre }}</a>{% endfor %}
     </nav>
     {% endif %}
+    <a class="lateral-celular" href="{% url 'conectar' %}"><span class="icono-servicio" aria-hidden="true">📱</span> Abrir en celular</a>
+  </aside>
+  <div class="area">
+  <header class="topbar">
+    <span class="titulo-barra">{% if modulo_actual %}{{ modulo_actual.nombre }}{% elif request.resolver_match.url_name == 'inicio' %}Inicio{% else %}{{ plataforma_nombre }}{% endif %}</span>
     <span class="der">
       {% if user.is_authenticated %}
-        <span class="sesion" title="{{ user }}"><strong>{{ user }}</strong>{% block rol_actual %}{% endblock %}</span>
-        {% if user.es_admin %}<a class="btn" href="{% url 'admin:index' %}" title="Administración"><span class="solo-escritorio">Administración</span><span class="solo-celular">Admin</span></a>{% endif %}
+        {% if user.es_admin %}<a class="btn btn-redondo" href="{% url 'admin:index' %}" title="Administración" aria-label="Administración"><span aria-hidden="true">⚙</span></a>{% endif %}
+        <span class="sesion" title="{{ user }}"><span class="sesion-texto"><strong>{{ user }}</strong>{% block rol_actual %}{% endblock %}</span><span class="avatar" aria-hidden="true">{{ user|stringformat:"s"|slice:":1"|upper }}</span></span>
         <form method="post" action="{% url 'salir' %}">{% csrf_token %}<button class="btn btn-claro">Salir</button></form>
       {% else %}
         <a class="btn" href="{% url 'entrar' %}?next={{ request.get_full_path|urlencode }}">Entrar</a>
@@ -41,6 +46,14 @@
     {% block contenido %}{% endblock %}
   </main>
   <footer class="pie-version"><a href="{% url 'conectar' %}">📱 Abrir en celular</a> · Versión {{ plat_version }} · {{ plat_carpeta }}</footer>
+  </div>
+  <script>
+    /* En celular el menú se desliza de lado: que la sección activa quede a la vista */
+    (function () {
+      var a = document.querySelector(".lateral .servicios a.activo"), nav = a && a.parentNode;
+      if (nav && nav.scrollWidth > nav.clientWidth) nav.scrollLeft = a.offsetLeft - (nav.clientWidth - a.offsetWidth) / 2;
+    })();
+  </script>
   {% block scripts %}{% endblock %}
 </body>
 </html>
